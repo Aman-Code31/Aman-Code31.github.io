@@ -1,7 +1,36 @@
-body {
+* {
   margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
   font-family: 'Poppins', sans-serif;
-  background: #0f172a;
+  background: #020617;
+  color: white;
+}
+
+/* NAVBAR */
+.navbar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 40px;
+  background: rgba(30, 41, 59, 0.5);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+}
+
+.navbar ul {
+  display: flex;
+  list-style: none;
+}
+
+.navbar a {
+  margin-left: 20px;
+  text-decoration: none;
   color: white;
 }
 
@@ -12,30 +41,30 @@ body {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background: linear-gradient(135deg, #0f172a, #1e293b);
+  background: radial-gradient(circle, #0f172a, #020617);
 }
 
-.hero h1 span {
+.hero span {
   color: #38bdf8;
 }
 
 .btn {
   margin-top: 20px;
-  padding: 10px 20px;
-  background: #38bdf8;
-  color: black;
+  padding: 12px 25px;
+  background: linear-gradient(45deg, #38bdf8, #0ea5e9);
+  border-radius: 30px;
   text-decoration: none;
-  border-radius: 5px;
+  color: black;
   transition: 0.3s;
 }
 
 .btn:hover {
-  background: white;
+  transform: scale(1.1);
 }
 
 /* SECTIONS */
 section {
-  padding: 60px 20px;
+  padding: 80px 20px;
   text-align: center;
 }
 
@@ -47,36 +76,40 @@ h2 {
 .skill-box span {
   display: inline-block;
   margin: 10px;
-  padding: 10px 15px;
+  padding: 10px 20px;
   background: #1e293b;
-  border-radius: 20px;
+  border-radius: 25px;
 }
 
-/* PROJECTS */
+/* PROJECT CARD */
 .project-card {
-  background: #1e293b;
   margin: 20px auto;
-  padding: 20px;
+  padding: 25px;
   width: 80%;
-  border-radius: 10px;
-  transition: 0.3s;
+  border-radius: 15px;
+  background: rgba(30, 41, 59, 0.5);
+  backdrop-filter: blur(10px);
+  transition: 0.4s;
 }
 
 .project-card:hover {
-  transform: scale(1.05);
+  transform: translateY(-10px) scale(1.05);
 }
 
-.project-card a {
-  color: #38bdf8;
-  text-decoration: none;
+/* ANIMATION */
+.hidden {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 1s;
 }
 
-/* CONTACT */
-.contact p {
-  margin: 5px 0;
+.show {
+  opacity: 1;
+  transform: translateY(0);
 }
 
+/* FOOTER */
 footer {
   padding: 20px;
-  background: #1e293b;
+  text-align: center;
 }

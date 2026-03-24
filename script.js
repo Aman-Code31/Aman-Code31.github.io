@@ -1,30 +1,29 @@
-const text = ["Web Developer", "AI Enthusiast", "CSE Student"];
-let i = 0;
-let j = 0;
-let currentText = "";
-let isDeleting = false;
+// Typing Effect
+const text = ["Web Developer", "AI Builder", "Problem Solver"];
+let i = 0, j = 0, current = "", deleting = false;
 
 function type() {
-  currentText = text[i];
-  
-  if (isDeleting) {
-    j--;
-  } else {
-    j++;
+  current = text[i];
+  document.querySelector(".typing").textContent = current.substring(0, j);
+
+  if (!deleting && j < current.length) j++;
+  else if (deleting && j > 0) j--;
+  else {
+    deleting = !deleting;
+    if (!deleting) i = (i + 1) % text.length;
   }
 
-  document.querySelector(".typing").textContent = currentText.substring(0, j);
-
-  if (!isDeleting && j === currentText.length) {
-    isDeleting = true;
-    setTimeout(type, 1000);
-  } else if (isDeleting && j === 0) {
-    isDeleting = false;
-    i = (i + 1) % text.length;
-    setTimeout(type, 200);
-  } else {
-    setTimeout(type, isDeleting ? 50 : 100);
-  }
+  setTimeout(type, deleting ? 50 : 100);
 }
-
 type();
+
+// Scroll Animation
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+    }
+  });
+});
+
+document.querySelectorAll(".hidden").forEach(el => observer.observe(el));

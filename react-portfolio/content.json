@@ -1,0 +1,100 @@
+{
+  "projects": [
+    {
+      "id": "mockstar",
+      "name": "MockStar",
+      "type": "AI interview practice",
+      "intro": "A team-built platform that creates résumé-grounded interview questions and reviews recorded answers after the session.",
+      "role": "My contributions: authentication, database schema, résumé PDF extraction, the FastAPI backend, and computer vision integration.",
+      "tags": [
+        "Next.js",
+        "FastAPI",
+        "Gemini",
+        "Supabase",
+        "MediaPipe",
+        "OpenCV"
+      ],
+      "url": "https://github.com/Aman-Code31/MOCKSTAR",
+      "steps": [
+        [
+          "Résumé",
+          "Example: a candidate lists a Python API project."
+        ],
+        [
+          "Question",
+          "“How did you decide what errors your API should return?”"
+        ],
+        [
+          "Feedback",
+          "After recording, the system reviews the answer and reports separate eye-contact and posture signals. A retrieval assistant can reference past feedback."
+        ]
+      ]
+    },
+    {
+      "id": "neurotrade",
+      "name": "NeuroTrade",
+      "type": "Market research dashboard",
+      "intro": "A full-stack research project that presents time-series forecasts and news sentiment together, without treating either as a trading signal.",
+      "role": "I combined LSTM forecasts from historical prices with FinBERT sentiment from headlines, then surfaced the results in a React dashboard backed by FastAPI and MongoDB.",
+      "tags": [
+        "React",
+        "FastAPI",
+        "LSTM",
+        "FinBERT",
+        "MongoDB",
+        "Recharts"
+      ],
+      "url": "https://github.com/Aman-Code31/NueroTrade-AI",
+      "steps": [
+        [
+          "Prices",
+          "Illustrative price history: 100, 103, 102, 105. The LSTM uses historical price sequences."
+        ],
+        [
+          "News",
+          "Example headline: “Company raises full-year revenue outlook.” FinBERT analyzes headline sentiment separately."
+        ],
+        [
+          "Research view",
+          "The dashboard shows the forecast and sentiment side by side, with an AI summary for context. Educational only, not investment advice."
+        ]
+      ]
+    }
+  ],
+  "groups": {
+    "Languages": [
+      "C++",
+      "Java",
+      "Python",
+      "SQL",
+      "JavaScript",
+      "TypeScript"
+    ],
+    "Web": [
+      "React",
+      "Next.js",
+      "FastAPI",
+      "Tailwind CSS"
+    ],
+    "Data & cloud": [
+      "Supabase",
+      "MongoDB",
+      "Vercel",
+      "Render"
+    ],
+    "AI & ML": [
+      "Gemini API",
+      "OpenCV",
+      "MediaPipe",
+      "RAG",
+      "LSTM",
+      "FinBERT"
+    ],
+    "Tools": [
+      "Git",
+      "GitHub",
+      "VS Code",
+      "IntelliJ IDEA"
+    ]
+  }
+}

@@ -1,0 +1,76 @@
+import React, { useState } from 'react';
+import content from './content.json';
+
+function ProjectCard({ project, number }) {
+  const [active, setActive] = useState(0);
+  return (
+    <article className={'project ' + project.id} aria-labelledby={project.id}>
+      <div className="project-heading"><span className="kicker">{project.type}</span><span className="number">{number}</span></div>
+      <h3 id={project.id}>{project.name}</h3>
+      <p>{project.intro}</p>
+      <p className="role">{project.role}</p>
+      <div className="preview">
+        <p className="kicker">Example workflow</p>
+        <div className="step-list" role="group" aria-label={project.name + ' workflow steps'}>
+          {project.steps.map(([label], i) => (
+            <button key={label} type="button" aria-pressed={i === active} aria-controls={project.id + '-detail'} onClick={() => setActive(i)}>{label}</button>
+          ))}
+        </div>
+        <p id={project.id + '-detail'} className="step-detail" aria-live="polite">{project.steps[active][1]}</p>
+      </div>
+      <ul className="tags" aria-label="Technologies">{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
+      <a className="project-link" href={project.url}>View {project.name} on GitHub <span aria-hidden="true">↗</span></a>
+    </article>
+  );
+}
+
+export function App() {
+  return <>
+    <a className="skip" href="#main">Skip to content</a>
+    <header className="wrap top">
+      <a className="wordmark" href="#top" aria-label="Aman Verma home">AV<span>.</span></a>
+      <nav aria-label="Main navigation"><a href="#projects">Work</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+    </header>
+    <main id="main" tabIndex="-1" className="wrap">
+      <section className="hero" id="top" aria-labelledby="hero-title">
+        <div>
+          <p className="kicker hero-label"><span aria-hidden="true" /> Portfolio / 2026</p>
+          <h1 id="hero-title">Aman<span> Verma.</span></h1>
+          <p className="lede">I build full-stack AI apps, from the interface people use to the models and APIs underneath.</p>
+          <div className="actions"><a className="primary" href="#projects">Explore my work <span aria-hidden="true">↓</span></a><a className="secondary" href="https://github.com/Aman-Code31">GitHub <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <aside className="hero-note" aria-label="Areas of focus">
+          <span className="kicker">Areas of focus</span>
+          <div><span>01</span> Full-stack engineering</div>
+          <div><span>02</span> Applied AI &amp; ML</div>
+          <div><span>03</span> Interface design</div>
+        </aside>
+      </section>
+      <section id="projects" className="section" aria-labelledby="projects-title">
+        <p className="kicker section-label">01 / Case studies</p>
+        <h2 id="projects-title">Selected work</h2>
+        <div className="grid">{content.projects.map((project, i) => <ProjectCard project={project} key={project.id} number={String(i+1).padStart(2,'0')} />)}</div>
+        <div className="more">
+          <article><p className="kicker">Systems</p><h3>OSim</h3><p>Python and Bash simulator for CPU scheduling, memory, deadlocks, and storage.</p><a href="https://github.com/Aman-Code31/OS_LAB_Project">View OSim on GitHub ↗</a></article>
+          <article><p className="kicker">Earlier work</p><h3>SafeTalk</h3><p>A women’s safety project exploring SOS alerts and location sharing with trusted contacts.</p></article>
+        </div>
+      </section>
+      <section id="skills" className="section" aria-labelledby="skills-title">
+        <p className="kicker section-label">02 / Toolkit</p><h2 id="skills-title">Technical skills</h2>
+        <div className="skill-grid">{Object.entries(content.groups).map(([group, skills]) => <article key={group}><h3>{group}</h3><ul className="tags">{skills.map(skill => <li key={skill}>{skill}</li>)}</ul></article>)}</div>
+      </section>
+      <section id="education" className="section" aria-labelledby="education-title">
+        <p className="kicker section-label">03 / Background</p><h2 id="education-title">Education &amp; credentials</h2>
+        <div className="more">
+          <article><h3>K.R. Mangalam University</h3><p>B.Tech, Computer Science Engineering · 2024–present · CGPA 8.5</p><p>Coursework: Data Structures &amp; Algorithms, Object-Oriented Programming, Web Development, Operating Systems.</p><h3>Kamal Model Sr. Sec. School</h3><p>Class XII (CBSE) · 2023 · 87%</p></article>
+          <article><h3>Certifications &amp; practice</h3><ul className="credentials"><li>Microsoft Azure Fundamentals (AZ-900), 2025</li><li>Complete Data Science AI Bootcamp, Udemy, 2026</li><li>150+ LeetCode problems solved</li></ul></article>
+        </div>
+      </section>
+      <section id="contact" className="section contact" aria-labelledby="contact-title">
+        <p className="kicker section-label">04 / Contact</p><h2 id="contact-title">Let's connect.</h2><a className="secondary" href="https://github.com/Aman-Code31">Aman-Code31 on GitHub ↗</a>
+      </section>
+    </main>
+    <footer className="wrap foot"><span>© 2026 Aman Verma</span><span>Design references: <a href="https://github.com/emmabostian/developer-portfolios">Developer Portfolios</a> · <a href="https://brittanychiang.com/#projects">Brittany Chiang</a></span></footer>
+  </>;
+}
+

@@ -85,3 +85,18 @@ button{font:inherit}
 .section-intro>p{max-width:28ch;color:var(--dim);padding-bottom:.15rem}
 @media(max-width:50rem){.hero,.section-intro{grid-template-columns:1fr}.hero-note{max-width:100%}.section-intro{gap:.7rem}.section-intro>p{max-width:48ch}}
 @media(max-width:24rem){.hero-pipeline li{grid-template-columns:1.2rem 1fr}.hero-pipeline small{grid-column:2}.hero-note h2 br{display:none}}
+
+/* Workflow controls and short, optional transitions. */
+.preview-head{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem}
+.preview-count{font:.75rem ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.step-detail{min-height:6.7em}
+.step-copy{display:block}
+.advance-step{display:inline-flex;align-items:center;gap:.6rem;min-height:2.75rem;padding:.2rem .55rem;margin-top:.4rem;border:1px solid #5e7768;border-radius:.4rem;background:transparent;color:inherit;font-size:.84rem;font-weight:720;cursor:pointer}
+.advance-step:hover{background:#274234;color:#fff}
+.neurotrade .advance-step:hover{background:#253f55}
+.advance-step:focus-visible{outline-color:#18474a}
+@media(prefers-reduced-motion:no-preference){
+  .step-copy{animation:step-in .2s ease-out both}
+  .advance-step{transition:color .15s,background-color .15s}
+  @keyframes step-in{from{opacity:.5;transform:translateY(.2rem)}to{opacity:1;transform:translateY(0)}}
+}

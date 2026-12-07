@@ -10,13 +10,21 @@ function ProjectCard({ project, number }) {
       <p>{project.intro}</p>
       <p className="role">{project.role}</p>
       <div className="preview">
-        <p className="kicker">Example workflow</p>
+        <div className="preview-head">
+          <p className="kicker">Example workflow</p>
+          <span className="preview-count" aria-hidden="true">{active + 1} / {project.steps.length}</span>
+        </div>
         <div className="step-list" role="group" aria-label={project.name + ' workflow steps'}>
           {project.steps.map(([label], i) => (
             <button key={label} type="button" aria-pressed={i === active} aria-controls={project.id + '-detail'} onClick={() => setActive(i)}>{label}</button>
           ))}
         </div>
-        <p id={project.id + '-detail'} className="step-detail" aria-live="polite">{project.steps[active][1]}</p>
+        <div id={project.id + '-detail'} className="step-detail" aria-live="polite" aria-atomic="true">
+          <span key={active} className="step-copy"><strong>{project.steps[active][0]}.</strong> {project.steps[active][1]}</span>
+        </div>
+        <button className="advance-step" type="button" aria-label={(active + 1 === project.steps.length ? 'Restart ' : 'Next step in ') + project.name + ' workflow'} onClick={() => setActive(i => (i + 1) % project.steps.length)}>
+          {active + 1 === project.steps.length ? 'Start over' : 'Next step'} <span aria-hidden="true">{active + 1 === project.steps.length ? '↺' : '→'}</span>
+        </button>
       </div>
       <ul className="tags" aria-label="Technologies">{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
       <a className="project-link" href={project.url}>View {project.name} on GitHub <span aria-hidden="true">↗</span></a>

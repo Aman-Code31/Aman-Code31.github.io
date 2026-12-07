@@ -66,3 +66,22 @@ button{font:inherit}
 @media(max-width:30rem){.wrap{width:calc(100% - 2rem)}.top{flex-wrap:wrap;padding-block:.5rem}.top nav{column-gap:.65rem}.top nav a{font-size:.85rem}.skill-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:no-preference){.primary,.secondary,.step-list button{transition:color .15s,background .15s,border-color .15s}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Editorial introduction and engineering stack. */
+.hero{grid-template-columns:minmax(0,1.6fr) minmax(17rem,1fr);align-items:center;gap:clamp(1.8rem,5vw,4.75rem)}
+.hero h1{font-size:clamp(3.25rem,8.6vw,7.4rem);text-wrap:initial}
+.hero h1 span{display:block}
+.hero-note{position:relative;overflow:hidden;isolation:isolate;padding:clamp(1.25rem,3vw,2.1rem);border-color:#5d7359;background:linear-gradient(145deg,#293b2e,#1a2720)}
+.hero-note::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.24;background:repeating-linear-gradient(135deg,transparent 0 13px,#6f936a 13px 14px);clip-path:polygon(61% 0,100% 0,100% 52%);pointer-events:none}
+.hero-note .hero-panel-label{display:flex;justify-content:space-between;gap:.5rem;color:#d2f4a5}
+.hero-note h2{font-size:clamp(1.9rem,3.5vw,3.15rem);line-height:.98;margin:.85rem 0 1.25rem}
+.hero-pipeline{margin:0;padding:0;list-style:none}
+.hero-pipeline li{display:grid;grid-template-columns:1.4rem minmax(0,.85fr) minmax(0,1.25fr);align-items:baseline;gap:.4rem;border-top:1px solid #4b6152;padding:.5rem 0}
+.hero-pipeline li>span{font:.72rem ui-monospace,monospace;color:#d2f4a5}
+.hero-pipeline strong{font-size:.85rem}
+.hero-pipeline small,.hero-panel-caption{font-size:.75rem;color:#c4d0c7}
+.hero-panel-caption{margin:.8rem 0 0}
+.section-intro{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);align-items:end;gap:1rem;margin-bottom:1.5rem}
+.section-intro h2{margin-bottom:0}
+.section-intro>p{max-width:28ch;color:var(--dim);padding-bottom:.15rem}
+@media(max-width:50rem){.hero,.section-intro{grid-template-columns:1fr}.hero-note{max-width:100%}.section-intro{gap:.7rem}.section-intro>p{max-width:48ch}}
+@media(max-width:24rem){.hero-pipeline li{grid-template-columns:1.2rem 1fr}.hero-pipeline small{grid-column:2}.hero-note h2 br{display:none}}

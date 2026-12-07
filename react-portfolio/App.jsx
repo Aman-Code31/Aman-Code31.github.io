@@ -34,21 +34,27 @@ export function App() {
     <main id="main" tabIndex="-1" className="wrap">
       <section className="hero" id="top" aria-labelledby="hero-title">
         <div>
-          <p className="kicker hero-label"><span aria-hidden="true" /> Portfolio / 2026</p>
+          <p className="kicker hero-label"><span aria-hidden="true" /> Full-stack AI developer</p>
           <h1 id="hero-title">Aman<span> Verma.</span></h1>
-          <p className="lede">I build full-stack AI apps, from the interface people use to the models and APIs underneath.</p>
+          <p className="lede">I build AI apps from the API and model pipeline to the screen people actually use.</p>
           <div className="actions"><a className="primary" href="#projects">Explore my work <span aria-hidden="true">↓</span></a><a className="secondary" href="https://github.com/Aman-Code31">GitHub <span aria-hidden="true">↗</span></a></div>
         </div>
-        <aside className="hero-note" aria-label="Areas of focus">
-          <span className="kicker">Areas of focus</span>
-          <div><span>01</span> Full-stack engineering</div>
-          <div><span>02</span> Applied AI &amp; ML</div>
-          <div><span>03</span> Interface design</div>
+        <aside className="hero-note" aria-labelledby="hero-note-title">
+          <p className="kicker hero-panel-label">How I build <span aria-hidden="true">↘</span></p>
+          <h2 id="hero-note-title">From input<br /> to insight.</h2>
+          <ol className="hero-pipeline">
+            <li><span aria-hidden="true">01</span><strong>Interface</strong><small>React · Next.js</small></li>
+            <li><span aria-hidden="true">02</span><strong>API &amp; data</strong><small>FastAPI · Supabase</small></li>
+            <li><span aria-hidden="true">03</span><strong>Model layer</strong><small>Gemini · LSTM · FinBERT</small></li>
+          </ol>
+          <p className="hero-panel-caption">B.Tech Computer Science · K.R. Mangalam University</p>
         </aside>
       </section>
       <section id="projects" className="section" aria-labelledby="projects-title">
-        <p className="kicker section-label">01 / Case studies</p>
-        <h2 id="projects-title">Selected work</h2>
+        <div className="section-intro">
+          <div><p className="kicker section-label">01 / Case studies</p><h2 id="projects-title">Selected work</h2></div>
+          <p>Two projects built around very different inputs: interview recordings and market data.</p>
+        </div>
         <div className="grid">{content.projects.map((project, i) => <ProjectCard project={project} key={project.id} number={String(i+1).padStart(2,'0')} />)}</div>
         <div className="more">
           <article><p className="kicker">Systems</p><h3>OSim</h3><p>Python and Bash simulator for CPU scheduling, memory, deadlocks, and storage.</p><a href="https://github.com/Aman-Code31/OS_LAB_Project">View OSim on GitHub ↗</a></article>

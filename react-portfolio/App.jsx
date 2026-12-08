@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import content from './content.json';
+import { MockStarPreview } from './MockStarPreview.jsx';
 
 function ProjectCard({ project, number }) {
   const [active, setActive] = useState(0);
@@ -8,7 +9,7 @@ function ProjectCard({ project, number }) {
       <div className="project-heading"><span className="kicker">{project.type}</span><span className="number">{number}</span></div>
       <h3 id={project.id}>{project.name}</h3>
       <p>{project.intro}</p>
-      <p className="role">{project.role}</p>
+      <p className="role">{project.role}{project.id === 'mockstar' && <> <a href="https://github.com/aryanassit/MOCKSTAR#-team">Team credits</a>.</>}</p>
       <div className="preview">
         <div className="preview-head">
           <p className="kicker">Example workflow</p>
@@ -21,6 +22,7 @@ function ProjectCard({ project, number }) {
         </div>
         <div id={project.id + '-detail'} className="step-detail" aria-live="polite" aria-atomic="true">
           <span key={active} className="step-copy"><strong>{project.steps[active][0]}.</strong> {project.steps[active][1]}</span>
+          {project.id === 'mockstar' && <MockStarPreview active={active} />}
         </div>
         <button className="advance-step" type="button" aria-label={(active + 1 === project.steps.length ? 'Restart ' : 'Next step in ') + project.name + ' workflow'} onClick={() => setActive(i => (i + 1) % project.steps.length)}>
           {active + 1 === project.steps.length ? 'Start over' : 'Next step'} <span aria-hidden="true">{active + 1 === project.steps.length ? '↺' : '→'}</span>
@@ -87,4 +89,3 @@ export function App() {
     <footer className="wrap foot"><span>© 2026 Aman Verma</span><span>Design references: <a href="https://github.com/emmabostian/developer-portfolios">Developer Portfolios</a> · <a href="https://brittanychiang.com/#projects">Brittany Chiang</a></span></footer>
   </>;
 }
-

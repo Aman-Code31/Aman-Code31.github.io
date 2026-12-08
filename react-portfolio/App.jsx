@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import content from './content.json';
 import { MockStarPreview } from './MockStarPreview.jsx';
+import { NeuroTradePreview } from './NeuroTradePreview.jsx';
 
 function ProjectCard({ project, number }) {
   const [active, setActive] = useState(0);
@@ -23,6 +24,7 @@ function ProjectCard({ project, number }) {
         <div id={project.id + '-detail'} className="step-detail" aria-live="polite" aria-atomic="true">
           <span key={active} className="step-copy"><strong>{project.steps[active][0]}.</strong> {project.steps[active][1]}</span>
           {project.id === 'mockstar' && <MockStarPreview active={active} />}
+          {project.id === 'neurotrade' && <NeuroTradePreview active={active} />}
         </div>
         <button className="advance-step" type="button" aria-label={(active + 1 === project.steps.length ? 'Restart ' : 'Next step in ') + project.name + ' workflow'} onClick={() => setActive(i => (i + 1) % project.steps.length)}>
           {active + 1 === project.steps.length ? 'Start over' : 'Next step'} <span aria-hidden="true">{active + 1 === project.steps.length ? '↺' : '→'}</span>

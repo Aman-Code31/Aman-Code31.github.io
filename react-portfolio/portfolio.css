@@ -127,3 +127,8 @@ button{font:inherit}
 .market-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:.45rem}
 .market-summary>div{min-width:0;padding:.5rem;border:1px solid #a6b4d5;border-radius:.35rem}
 .market-summary>div>p+p{margin:.2rem 0 0;font-size:.78rem}
+
+/* Verifiable contribution on a team project. */
+.project .shipped{display:grid;gap:.2rem;padding:.55rem .75rem;border-left:2px solid #91b975;background:#213027;border-radius:0 .45rem .45rem 0}
+.shipped .kicker{color:var(--dim)}
+.shipped a{color:var(--accent);font-size:.9rem;font-weight:670;text-underline-offset:.2em;width:fit-content;max-width:100%}

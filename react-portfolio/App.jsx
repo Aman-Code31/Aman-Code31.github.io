@@ -11,6 +11,7 @@ function ProjectCard({ project, number }) {
       <h3 id={project.id}>{project.name}</h3>
       <p>{project.intro}</p>
       <p className="role">{project.role}{project.id === 'mockstar' && <> <a href="https://github.com/aryanassit/MOCKSTAR#-team">Team credits</a>.</>}</p>
+      {project.id === 'mockstar' && <p className="shipped"><span className="kicker">What I shipped</span><a href="https://github.com/aryanassit/MOCKSTAR/pull/4">Added the retrieval-augmented chatbot <span aria-hidden="true">↗</span></a></p>}
       <div className="preview">
         <div className="preview-head">
           <p className="kicker">Example workflow</p>

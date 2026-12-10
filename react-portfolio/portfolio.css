@@ -132,3 +132,11 @@ button{font:inherit}
 .project .shipped{display:grid;gap:.2rem;padding:.55rem .75rem;border-left:2px solid #91b975;background:#213027;border-radius:0 .45rem .45rem 0}
 .shipped .kicker{color:var(--dim)}
 .shipped a{color:var(--accent);font-size:.9rem;font-weight:670;text-underline-offset:.2em;width:fit-content;max-width:100%}
+
+.fifo-example{margin:.95rem 0 .25rem;padding:.85rem;border:1px solid var(--line);border-radius:.65rem;background:var(--panel);font-size:.88rem}
+.fifo-example figcaption{color:var(--accent)}
+.fifo-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.6rem 0}
+.fifo-results div{padding:.5rem .55rem;border:1px solid var(--line);border-radius:.4rem}
+.fifo-results dt{color:var(--dim)}
+.fifo-results dd{margin:0}
+.fifo-results strong{font-size:1.27rem}

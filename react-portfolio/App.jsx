@@ -70,7 +70,20 @@ export function App() {
         </div>
         <div className="grid">{content.projects.map((project, i) => <ProjectCard project={project} key={project.id} number={String(i+1).padStart(2,'0')} />)}</div>
         <div className="more">
-          <article><p className="kicker">Systems</p><h3>OSim</h3><p>Python and Bash simulator for CPU scheduling, memory, deadlocks, and storage.</p><a href="https://github.com/Aman-Code31/OS_LAB_Project">View OSim on GitHub ↗</a></article>
+          <article>
+            <p className="kicker">Systems</p><h3>OSim</h3>
+            <p>Python and Bash simulator for CPU scheduling, memory, deadlocks, and storage.</p>
+            <figure className="fifo-example">
+              <figcaption className="kicker">FIFO · same page sequence</figcaption>
+              <dl className="fifo-results">
+                <div><dt>3 frames</dt><dd><strong>9</strong> page faults</dd></div>
+                <div><dt>4 frames</dt><dd><strong>10</strong> page faults</dd></div>
+              </dl>
+              <p>With FIFO, adding a frame can cause more page faults. This is Belady’s anomaly.</p>
+              <a href="https://github.com/Aman-Code31/OS_LAB_Project/blob/main/data/memory.json">See the sample data <span aria-hidden="true">↗</span></a>
+            </figure>
+            <a href="https://github.com/Aman-Code31/OS_LAB_Project">View OSim on GitHub <span aria-hidden="true">↗</span></a>
+          </article>
           <article><p className="kicker">Earlier work</p><h3>SafeTalk</h3><p>A women’s safety project exploring SOS alerts and location sharing with trusted contacts.</p></article>
         </div>
       </section>

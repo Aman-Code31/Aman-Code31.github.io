@@ -6,9 +6,9 @@ import { NeuroTradePreview } from './NeuroTradePreview.jsx';
 function ProjectCard({ project, number }) {
   const [active, setActive] = useState(0);
   return (
-    <article className={'project ' + project.id} aria-labelledby={project.id}>
+    <article className={'project ' + project.id} id={project.id} tabIndex="-1" aria-labelledby={project.id + '-title'}>
       <div className="project-heading"><span className="kicker">{project.type}</span><span className="number">{number}</span></div>
-      <h3 id={project.id}>{project.name}</h3>
+      <h3 id={project.id + '-title'}>{project.name}</h3>
       <p>{project.intro}</p>
       <p className="role">{project.role}{project.id === 'mockstar' && <> <a href="https://github.com/aryanassit/MOCKSTAR#-team">Team credits</a>.</>}</p>
       {project.id === 'mockstar' && <p className="shipped"><span className="kicker">What I shipped</span><a href="https://github.com/aryanassit/MOCKSTAR/pull/4">Added the retrieval-augmented chatbot <span aria-hidden="true">↗</span></a></p>}
@@ -68,10 +68,15 @@ export function App() {
           <div><p className="kicker section-label">01 / Case studies</p><h2 id="projects-title">Selected work</h2></div>
           <p>Two projects built around very different inputs: interview recordings and market data.</p>
         </div>
+        <nav className="project-index" aria-label="Jump to a project">
+          {content.projects.map(project => <a key={project.id} href={'#' + project.id}>{project.name} <span aria-hidden="true">↓</span></a>)}
+          <a href="#osim">OSim <span aria-hidden="true">↓</span></a>
+          <a href="#safetalk">SafeTalk <span aria-hidden="true">↓</span></a>
+        </nav>
         <div className="grid">{content.projects.map((project, i) => <ProjectCard project={project} key={project.id} number={String(i+1).padStart(2,'0')} />)}</div>
         <div className="more">
-          <article>
-            <p className="kicker">Systems</p><h3>OSim</h3>
+          <article id="osim" tabIndex="-1" aria-labelledby="osim-title">
+            <p className="kicker">Systems</p><h3 id="osim-title">OSim</h3>
             <p>Python and Bash simulator for CPU scheduling, memory, deadlocks, and storage.</p>
             <figure className="fifo-example">
               <figcaption className="kicker">FIFO · same page sequence</figcaption>
@@ -84,7 +89,7 @@ export function App() {
             </figure>
             <a href="https://github.com/Aman-Code31/OS_LAB_Project">View OSim on GitHub <span aria-hidden="true">↗</span></a>
           </article>
-          <article><p className="kicker">Earlier work</p><h3>SafeTalk</h3><p>A women’s safety project exploring SOS alerts and location sharing with trusted contacts.</p></article>
+          <article id="safetalk" tabIndex="-1" aria-labelledby="safetalk-title"><p className="kicker">Earlier work</p><h3 id="safetalk-title">SafeTalk</h3><p>A women’s safety project exploring SOS alerts and location sharing with trusted contacts.</p></article>
         </div>
       </section>
       <section id="skills" className="section" aria-labelledby="skills-title">

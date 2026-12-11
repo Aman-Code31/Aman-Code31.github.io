@@ -15,24 +15,6 @@
         "OpenCV"
       ],
       "url": "https://github.com/Aman-Code31/MOCKSTAR",
-      "steps": [
-        [
-          "Résumé",
-          "Example: a candidate lists a Python API project."
-        ],
-        [
-          "Question",
-          "“How did you decide what errors your API should return?”"
-        ],
-        [
-          "Feedback",
-          "After recording, the system reviews the answer and reports separate eye-contact and posture signals. A retrieval assistant can reference past feedback."
-        ],
-        [
-          "Coach",
-          "After the session, the chatbot can refer to past feedback to suggest what to practise next."
-        ]
-      ],
       "notes": [
         [
           "From résumé to question",
@@ -59,20 +41,6 @@
         "Recharts"
       ],
       "url": "https://github.com/Aman-Code31/NueroTrade-AI",
-      "steps": [
-        [
-          "Prices",
-          "Illustrative price history: 100, 103, 102, 105. The LSTM uses historical price sequences."
-        ],
-        [
-          "News",
-          "Example headline: “Company raises full-year revenue outlook.” FinBERT analyzes headline sentiment separately."
-        ],
-        [
-          "Research view",
-          "The dashboard shows the forecast and sentiment side by side, with an AI summary for context. Educational only, not investment advice."
-        ]
-      ],
       "notes": [
         [
           "Two separate inputs",

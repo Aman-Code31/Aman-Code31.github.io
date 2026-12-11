@@ -1,10 +1,11 @@
 # Aman Verma | Developer portfolio
 
-[Visit the live portfolio](https://aman-code31.github.io/) for my work in full-stack AI and computer systems.
+[Visit the live portfolio](https://aman-code31.github.io/) for my work in full-stack AI.
 
 - [MockStar](https://aman-code31.github.io/#mockstar): A team-built interview practice app with résumé-grounded questions and post-session feedback.
 - [NeuroTrade](https://aman-code31.github.io/#neurotrade): An educational dashboard that pairs LSTM forecasts with news sentiment.
-- [OSim](https://aman-code31.github.io/#osim): An operating-systems simulator with a page-replacement example.
+
+The [engineering notes](https://aman-code31.github.io/#engineering) explain the choices behind each project.
 
 ## Run locally
 

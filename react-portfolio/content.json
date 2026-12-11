@@ -32,6 +32,16 @@
           "Coach",
           "After the session, the chatbot can refer to past feedback to suggest what to practise next."
         ]
+      ],
+      "notes": [
+        [
+          "From résumé to question",
+          "The FastAPI backend extracts text from the candidate’s résumé so the interview can ask about work they actually list, instead of serving the same question to everyone."
+        ],
+        [
+          "Feedback after recording",
+          "MediaPipe and OpenCV provide signals such as eye contact and posture after the session. The coach can refer to past feedback to suggest one concrete thing to practise next."
+        ]
       ]
     },
     {
@@ -61,6 +71,16 @@
         [
           "Research view",
           "The dashboard shows the forecast and sentiment side by side, with an AI summary for context. Educational only, not investment advice."
+        ]
+      ],
+      "notes": [
+        [
+          "Two separate inputs",
+          "Historical prices go to the LSTM for a forecast. News headlines go to FinBERT for sentiment. The dashboard presents both without forcing them into a single signal."
+        ],
+        [
+          "Research, not recommendations",
+          "FastAPI serves data to the React dashboard, with MongoDB behind the API. The interface shows the forecast and sentiment separately so readers can compare them without treating either as a buy or sell instruction."
         ]
       ]
     }

@@ -133,13 +133,6 @@ button{font:inherit}
 .shipped .kicker{color:var(--dim)}
 .shipped a{color:var(--accent);font-size:.9rem;font-weight:670;text-underline-offset:.2em;width:fit-content;max-width:100%}
 
-.fifo-example{margin:.95rem 0 .25rem;padding:.85rem;border:1px solid var(--line);border-radius:.65rem;background:var(--panel);font-size:.88rem}
-.fifo-example figcaption{color:var(--accent)}
-.fifo-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:.6rem 0}
-.fifo-results div{padding:.5rem .55rem;border:1px solid var(--line);border-radius:.4rem}
-.fifo-results dt{color:var(--dim)}
-.fifo-results dd{margin:0}
-.fifo-results strong{font-size:1.27rem}
 
 .project-index{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1rem}
 .project-index a{display:inline-flex;gap:.4rem;align-items:center;min-height:2.75rem;border:1px solid var(--line);border-radius:.55rem;padding:0 .65rem;text-decoration:none}
@@ -152,3 +145,19 @@ button{font:inherit}
 .coach-thread li:first-child{justify-self:end;background:#dfebd9}
 .coach-thread li:last-child{justify-self:start}
 .coach-thread .demo-label{margin:0 0 .2rem}
+
+/* More space between sections, balanced against a readable text measure. */
+.section{padding-block:clamp(3.4rem,8vw,6.6rem)}
+.grid,.more{gap:clamp(1rem,2.5vw,2rem)}
+.project{gap:1rem;padding:clamp(1rem,3.5vw,2.25rem)}
+.project>p:not(.shipped){max-width:56ch}
+.project-index{margin-bottom:clamp(1.2rem,2.6vw,2rem)}
+.engineering-list{display:grid;gap:clamp(1rem,2.5vw,1.65rem)}
+.engineering-note{display:grid;grid-template-columns:minmax(10rem,1fr) minmax(0,2.4fr);gap:clamp(1rem,3vw,2.5rem);padding:clamp(1.1rem,3vw,2rem);border:1px solid var(--line);border-radius:1rem;background:var(--panel)}
+.engineering-note h3{font-size:clamp(1.45rem,3vw,2rem)}
+.note-link{display:inline-flex;align-items:center;gap:.4rem;min-height:2.75rem;color:var(--accent);font-size:.88rem}
+.engineering-note dl{margin:0;display:grid;gap:1rem;max-width:61ch}
+.engineering-note dt{font-weight:700}
+.engineering-note dd{margin:.25rem 0 0;color:var(--dim)}
+@media(max-width:42rem){.engineering-note{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.project-index a,.note-link{transition:color .18s ease,border-color .18s ease}}

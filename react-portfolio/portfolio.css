@@ -146,3 +146,9 @@ button{font:inherit}
 .project-index a:hover{border-color:var(--accent)}
 .project-index a span{color:var(--accent)}
 #projects article:target,#projects article:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.coach-thread{list-style:none;display:grid;gap:.5rem;margin:0;padding:0;min-width:0}
+.coach-thread li{max-width:95%;border:1px solid #aebfa7;border-radius:.65rem;padding:.6rem .75rem;background:#f9f8ed}
+.coach-thread li:first-child{justify-self:end;background:#dfebd9}
+.coach-thread li:last-child{justify-self:start}
+.coach-thread .demo-label{margin:0 0 .2rem}

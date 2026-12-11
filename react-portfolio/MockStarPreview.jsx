@@ -7,15 +7,22 @@ const samples = [
 ];
 
 export function MockStarPreview({ active }) {
-  const { label, title, note } = samples[active];
+  const sample = samples[active];
   return (
     <figure className="interview-demo">
       <figcaption><span className="interview-mark" aria-hidden="true">M</span><span>MockStar studio</span><small>Fictional example</small></figcaption>
-      <div className="interview-sheet">
-        <p className="demo-label">{label}</p>
-        <p className="interview-title">{title}</p>
-        <p>{note}</p>
-      </div>
+      {sample ? (
+        <div className="interview-sheet">
+          <p className="demo-label">{sample.label}</p>
+          <p className="interview-title">{sample.title}</p>
+          <p>{sample.note}</p>
+        </div>
+      ) : (
+        <ol className="coach-thread" aria-label="Example coaching exchange">
+          <li><p className="demo-label">Candidate</p><p>What should I improve in my API answer?</p></li>
+          <li><p className="demo-label">MockStar coach</p><p>Your feedback says to explain one error case in more detail. Try describing what triggers it and how the API responds.</p></li>
+        </ol>
+      )}
     </figure>
   );
 }

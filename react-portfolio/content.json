@@ -27,6 +27,10 @@
         [
           "Feedback",
           "After recording, the system reviews the answer and reports separate eye-contact and posture signals. A retrieval assistant can reference past feedback."
+        ],
+        [
+          "Coach",
+          "After the session, the chatbot can refer to past feedback to suggest what to practise next."
         ]
       ]
     },

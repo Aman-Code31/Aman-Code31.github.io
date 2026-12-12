@@ -52,9 +52,14 @@ const words = ['AI apps', 'REST APIs', 'ML dashboards', 'interview tools'];
 function Rotor() {
   const [i, setI] = useState(0);
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const t = setInterval(() => setI(n => (n + 1) % words.length), 2400);
-    return () => clearInterval(t);
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (motion.matches) return;
+    const first = setTimeout(() => setI(1), 1600);
+    const last = setTimeout(() => setI(0), 3200);
+    const stop = () => { clearTimeout(first); clearTimeout(last); };
+    const onPreference = () => { if (motion.matches) { stop(); setI(0); } };
+    motion.addEventListener('change', onPreference);
+    return () => { stop(); motion.removeEventListener('change', onPreference); };
   }, []);
   return <span className="rotor">{words.map((w, k) => <span key={w} className={k === i ? 'on' : ''} aria-hidden={k !== i}>{w}</span>)}</span>;
 }

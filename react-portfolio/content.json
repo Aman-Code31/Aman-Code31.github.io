@@ -8,22 +8,36 @@
       "role": "My contributions: authentication, database schema, résumé PDF extraction, the FastAPI backend, and computer vision integration.",
       "tags": [
         "Next.js",
+        "React",
+        "TypeScript",
         "FastAPI",
-        "Gemini",
+        "Python",
         "Supabase",
-        "MediaPipe",
-        "OpenCV"
+        "Gemini API",
+        "OpenCV",
+        "MediaPipe"
       ],
       "url": "https://github.com/Aman-Code31/MOCKSTAR",
-      "notes": [
-        [
-          "From résumé to question",
-          "The FastAPI backend extracts text from the candidate’s résumé so the interview can ask about work they actually list, instead of serving the same question to everyone."
-        ],
-        [
-          "Feedback after recording",
-          "MediaPipe and OpenCV provide signals such as eye contact and posture after the session. The coach can refer to past feedback to suggest one concrete thing to practise next."
-        ]
+      "dates": "Jul 2026 – present",
+      "highlights": [
+        "Generates résumé-grounded interview questions and grades spoken video answers with Gemini, plus a dual-engine computer-vision pipeline (MediaPipe and OpenCV) for eye contact and posture.",
+        "RAG chat assistant: vector embeddings and Supabase similarity search ground its answers in the candidate’s own stored interview feedback instead of free-form generation.",
+        "Runs computer-vision and LLM analysis concurrently with Python asyncio, and uses adaptive frame-rate sampling to lighten video processing.",
+        "Self-healing AI layer: queries the available Gemini models and falls back automatically, so grading survives model deprecation and rate limits."
+      ],
+      "metrics": [
+        {
+          "prefix": "~",
+          "value": 50,
+          "suffix": "%",
+          "label": "backend grading latency cut"
+        },
+        {
+          "prefix": "~",
+          "value": 83,
+          "suffix": "%",
+          "label": "CV processing load reduced"
+        }
       ]
     },
     {
@@ -35,21 +49,21 @@
       "tags": [
         "React",
         "FastAPI",
+        "Python",
+        "Tailwind CSS",
+        "Axios",
+        "Recharts",
+        "MongoDB",
         "LSTM",
         "FinBERT",
-        "MongoDB",
-        "Recharts"
+        "Vercel"
       ],
       "url": "https://github.com/Aman-Code31/NueroTrade-AI",
-      "notes": [
-        [
-          "Two separate inputs",
-          "Historical prices go to the LSTM for a forecast. News headlines go to FinBERT for sentiment. The dashboard presents both without forcing them into a single signal."
-        ],
-        [
-          "Research, not recommendations",
-          "FastAPI serves data to the React dashboard, with MongoDB behind the API. The interface shows the forecast and sentiment separately so readers can compare them without treating either as a buy or sell instruction."
-        ]
+      "dates": "Jan 2026 – Apr 2026",
+      "highlights": [
+        "Full-stack stock prediction platform: React front end connected to a FastAPI back end.",
+        "Forecasting pipeline that pairs LSTM time-series prediction with FinBERT market sentiment, and uses an LLM to write plain-language market insights.",
+        "MongoDB back end with certifi-secured connections; deployed live with the front end on Vercel and the back end tunneled through ngrok."
       ]
     }
   ],
@@ -87,11 +101,17 @@
       "GitHub",
       "VS Code",
       "IntelliJ IDEA"
+    ],
+    "Soft skills": [
+      "Problem-solving",
+      "Leadership",
+      "Time management",
+      "Teamwork"
     ]
   },
   "timeline": [
     [
-      "2023",
+      "2022–23",
       "Kamal Model Sr. Sec. School",
       "Class XII (CBSE) · 87%"
     ],
@@ -106,9 +126,19 @@
       "AZ-900 certification"
     ],
     [
+      "Jan–Apr 2026",
+      "NeuroTrade",
+      "LSTM and FinBERT research dashboard"
+    ],
+    [
       "2026",
       "Complete Data Science AI Bootcamp",
-      "Udemy"
+      "Udemy (Krish Naik)"
+    ],
+    [
+      "Jul 2026",
+      "MockStar",
+      "Started building · ongoing"
     ]
   ]
 }

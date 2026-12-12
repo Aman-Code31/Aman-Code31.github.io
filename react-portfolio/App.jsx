@@ -4,17 +4,20 @@ import content from './content.json';
 function ProjectCard({ project }) {
   return (
     <article className="project" id={project.id} aria-labelledby={project.id + '-title'}>
-      <p className="kicker">{project.type}</p>
-      <h3 id={project.id + '-title'}>{project.name}</h3>
-      <p>{project.intro}</p>
-      <p>{project.role}{project.id === 'mockstar' && <> <a href="https://github.com/aryanassit/MOCKSTAR#-team">Team credits</a>.</>}</p>
-      {project.id === 'mockstar' && <p><a href="https://github.com/aryanassit/MOCKSTAR/pull/4">Pull request: retrieval-augmented chatbot <span aria-hidden="true">↗</span></a></p>}
-      <details>
-        <summary>How it works</summary>
-        <dl>{project.notes.map(([title, description]) => <div key={title}><dt>{title}</dt><dd>{description}</dd></div>)}</dl>
-      </details>
-      <ul className="tags" aria-label="Technologies">{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
-      <a className="project-link" href={project.url}>View {project.name} on GitHub <span aria-hidden="true">↗</span></a>
+      <div className="p-main">
+        <p className="kicker">{project.type}</p>
+        <h3 id={project.id + '-title'}>{project.name}</h3>
+        <p className="dates">{project.dates}</p>
+        <p>{project.intro}</p>
+        <p>{project.role}{project.id === 'mockstar' && <> <a href="https://github.com/aryanassit/MOCKSTAR#-team">Team credits</a>.</>}</p>
+        {project.id === 'mockstar' && <p><a href="https://github.com/aryanassit/MOCKSTAR/pull/4">Pull request: retrieval-augmented chatbot <span aria-hidden="true">↗</span></a></p>}
+        <ul className="tags" aria-label="Technologies">{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
+        <a className="project-link" href={project.url}>View {project.name} on GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+      <div className="p-side">
+        <h4 className="kicker">Highlights</h4>
+        <ul className="highlights">{project.highlights.map(h => <li key={h}>{h}</li>)}</ul>
+      </div>
     </article>
   );
 }
@@ -101,7 +104,7 @@ export function App() {
         <div className="skill-grid">{Object.entries(content.groups).map(([group, skills]) => <article key={group}><h3>{group}</h3><ul className="tags">{skills.map(skill => <li key={skill}>{skill}</li>)}</ul></article>)}</div>
       </section>
       <section id="education" className="section" aria-labelledby="education-title">
-        <h2 id="education-title">Education &amp; credentials</h2>
+        <h2 id="education-title">Education &amp; journey</h2>
         <div className="more">
           <article>
             <h3>Timeline</h3>

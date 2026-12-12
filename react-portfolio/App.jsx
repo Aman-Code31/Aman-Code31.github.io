@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import content from './content.json';
 
 function ProjectCard({ project }) {
@@ -19,10 +19,44 @@ function ProjectCard({ project }) {
   );
 }
 
+function useMotion() {
+  useEffect(() => {
+    const root = document.documentElement;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const bar = document.getElementById('progress');
+    const onScroll = () => {
+      const max = root.scrollHeight - window.innerHeight;
+      if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
+      document.querySelector('.top')?.classList.toggle('stuck', window.scrollY > 8);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    const links = [...document.querySelectorAll('.top nav a')];
+    const spy = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(l => l.toggleAttribute('aria-current', l.getAttribute('href') === '#' + e.target.id));
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('main section[id]').forEach(el => spy.observe(el));
+    let reveal;
+    if (!reduce && 'IntersectionObserver' in window) {
+      const items = [...document.querySelectorAll('.section > *, .project, .skill-grid > article, .more > article')];
+      items.forEach((el, i) => { el.setAttribute('data-reveal', ''); el.style.setProperty('--d', (i % 3) * 70 + 'ms'); });
+      root.classList.add('js');
+      reveal = new IntersectionObserver(entries => entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); }
+      }), { threshold: 0.12 });
+      items.forEach(el => reveal.observe(el));
+    }
+    return () => { window.removeEventListener('scroll', onScroll); spy.disconnect(); reveal?.disconnect(); };
+  }, []);
+}
+
 export function App() {
+  useMotion();
   return <>
+    <div id="progress" className="progress" aria-hidden="true" />
     <a className="skip" href="#main">Skip to content</a>
-    <header className="wrap top">
+    <header className="top">
       <a className="wordmark" href="#top" aria-label="Aman Verma home">AV<span>.</span></a>
       <nav aria-label="Main navigation"><a href="#projects">Work</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
     </header>

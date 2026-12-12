@@ -146,3 +146,12 @@ h1 .last,h1 .last .char{color:var(--accent)}
 @media(max-width:52rem){.contact-links{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:no-preference){.contact-card{transition:border-color .25s,transform .25s}.contact-card:hover{transform:translateY(-3px)}.contact-card>span:last-child{transition:transform .25s}.contact-card:hover>span:last-child{transform:translateX(3px)}}
 .more{align-items:start}
+
+/* Keep fragment headings below the sticky header, even on phones. */
+html{scroll-padding-top:5.25rem}
+.top nav a{display:inline-flex;align-items:center;min-height:2.75rem}
+@media(max-width:36rem){
+  html{scroll-padding-top:7.5rem}
+  .top{padding-block:.5rem;gap:.2rem .75rem}
+  .top nav{width:100%;justify-content:space-between;gap:0 .45rem}
+}

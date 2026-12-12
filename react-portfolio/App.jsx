@@ -72,19 +72,35 @@ function useMotion() {
     const root = document.documentElement;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const bar = document.getElementById('progress');
-    const onScroll = () => {
+    const header = document.querySelector('.top');
+    const links = [...document.querySelectorAll('.top nav a')];
+    const sections = links.map(link => document.getElementById(link.hash.slice(1))).filter(Boolean);
+    let current;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
       const max = root.scrollHeight - window.innerHeight;
       if (bar) bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
-      document.querySelector('.top')?.classList.toggle('stuck', window.scrollY > 8);
+      header?.classList.toggle('stuck', window.scrollY > 8);
+      const line = Math.max((header?.getBoundingClientRect().bottom ?? 0) + 8, parseFloat(getComputedStyle(root).scrollPaddingTop) + 2);
+      let next;
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= line) next = section.id;
+      }
+      if (max > 0 && window.scrollY >= max - 2) next = sections.at(-1)?.id;
+      if (current !== next) {
+        current = next;
+        for (const link of links) {
+          if (link.hash === '#' + current) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        }
+      }
     };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    const links = [...document.querySelectorAll('.top nav a')];
-    const spy = new IntersectionObserver(entries => entries.forEach(e => {
-      if (!e.isIntersecting) return;
-      links.forEach(l => l.toggleAttribute('aria-current', l.getAttribute('href') === '#' + e.target.id));
-    }), { rootMargin: '-45% 0px -50% 0px' });
-    document.querySelectorAll('main section[id]').forEach(el => spy.observe(el));
+    const queueUpdate = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', queueUpdate, { passive: true });
+    window.addEventListener('resize', queueUpdate);
+    window.addEventListener('hashchange', queueUpdate);
     const spot = e => { const c = e.target.closest?.('.project, .skill-grid article, .more article'); if (!c) return; const r = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px'); };
     document.addEventListener('pointermove', spot, { passive: true });
     let reveal;
@@ -97,7 +113,7 @@ function useMotion() {
       }), { threshold: 0.12 });
       items.forEach(el => reveal.observe(el));
     }
-    return () => { window.removeEventListener('scroll', onScroll); document.removeEventListener('pointermove', spot); spy.disconnect(); reveal?.disconnect(); };
+    return () => { window.removeEventListener('scroll', queueUpdate); window.removeEventListener('resize', queueUpdate); window.removeEventListener('hashchange', queueUpdate); cancelAnimationFrame(frame); document.removeEventListener('pointermove', spot); reveal?.disconnect(); };
   }, []);
 }
 

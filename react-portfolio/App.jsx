@@ -113,10 +113,9 @@ export function App() {
     <main id="main" tabIndex="-1" className="wrap">
       <section className="hero" id="top" aria-labelledby="hero-title">
         <div>
-          <p className="kicker hero-label"><span aria-hidden="true" /> Full-stack AI developer</p>
           <h1 id="hero-title" aria-label="Aman Verma."><Letters text="Aman" /> <span className="last"><Letters text="Verma." from={4} /></span></h1>
           <p className="lede"><span className="build">I build <Rotor /></span><span className="rest">From the API and model pipeline to the screen people actually use.</span></p>
-          <p className="meta">B.Tech Computer Science, K.R. Mangalam University · CGPA 8.5 · 150+ LeetCode problems</p>
+          <p className="meta">B.Tech Computer Science, K.R. Mangalam University </p>
           <div className="actions"><a className="primary" href="#projects">Explore my work <span aria-hidden="true">↓</span></a><a className="secondary" href={content.contact.github}>GitHub <span aria-hidden="true">↗</span></a><a className="secondary" href={content.contact.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a></div>
         </div>
       </section>

@@ -131,3 +131,18 @@ h1 .last,h1 .last .char{color:var(--accent)}
 .highlights li{position:relative;padding-left:1.4rem;color:var(--dim)}
 .highlights li::before{content:"→";position:absolute;left:0;color:var(--accent)}
 @media(max-width:52rem){.project{grid-template-columns:1fr;row-gap:1.5rem}.p-side{padding:1.5rem 0 0;border-left:0;border-top:1px solid var(--line)}}
+
+/* Metrics and contact. */
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.metric{padding:.9rem 1rem;border:1px solid var(--line);border-radius:.75rem;background:#c9f39a0a}
+.metric strong{display:block;font:700 2.1rem/1 ui-monospace,monospace;color:var(--accent);font-variant-numeric:tabular-nums}
+.metric span{display:block;margin-top:.4rem;font-size:.82rem;color:var(--dim)}
+.contact-note{color:var(--dim);max-width:34rem;margin-bottom:1.5rem}
+.contact-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.contact-card{display:grid;gap:.35rem;padding:1.15rem 1.25rem;border:1px solid var(--line);border-radius:.8rem;background:var(--panel);text-decoration:none;position:relative;min-width:0}
+.contact-card strong{font-size:1rem;overflow-wrap:anywhere}
+.contact-card>span:last-child{position:absolute;right:1.1rem;top:1rem;color:var(--accent)}
+.contact-card:hover{border-color:var(--accent);color:var(--text)}
+@media(max-width:52rem){.contact-links{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.contact-card{transition:border-color .25s,transform .25s}.contact-card:hover{transform:translateY(-3px)}.contact-card>span:last-child{transition:transform .25s}.contact-card:hover>span:last-child{transform:translateX(3px)}}
+.more{align-items:start}

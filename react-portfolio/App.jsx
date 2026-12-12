@@ -1,5 +1,29 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import content from './content.json';
+
+function CountUp({ prefix = '', value, suffix = '' }) {
+  const [n, setN] = useState(value);
+  const ref = useRef(null);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+    let raf;
+    setN(0);
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const start = performance.now();
+      const tick = now => {
+        const t = Math.min(1, (now - start) / 1100);
+        setN(Math.round(value * (1 - Math.pow(1 - t, 3))));
+        if (t < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    }, { threshold: 0.6 });
+    io.observe(ref.current);
+    return () => { io.disconnect(); cancelAnimationFrame(raf); };
+  }, [value]);
+  return <strong ref={ref}>{prefix}{n}{suffix}</strong>;
+}
 
 function ProjectCard({ project }) {
   return (
@@ -15,6 +39,7 @@ function ProjectCard({ project }) {
         <a className="project-link" href={project.url}>View {project.name} on GitHub <span aria-hidden="true">↗</span></a>
       </div>
       <div className="p-side">
+        {project.metrics && <div className="metrics">{project.metrics.map(m => <div className="metric" key={m.label}><CountUp prefix={m.prefix} value={m.value} suffix={m.suffix} /><span>{m.label}</span></div>)}</div>}
         <h4 className="kicker">Highlights</h4>
         <ul className="highlights">{project.highlights.map(h => <li key={h}>{h}</li>)}</ul>
       </div>
@@ -92,7 +117,7 @@ export function App() {
           <h1 id="hero-title" aria-label="Aman Verma."><Letters text="Aman" /> <span className="last"><Letters text="Verma." from={4} /></span></h1>
           <p className="lede"><span className="build">I build <Rotor /></span><span className="rest">From the API and model pipeline to the screen people actually use.</span></p>
           <p className="meta">B.Tech Computer Science, K.R. Mangalam University · CGPA 8.5 · 150+ LeetCode problems</p>
-          <div className="actions"><a className="primary" href="#projects">Explore my work <span aria-hidden="true">↓</span></a><a className="secondary" href="https://github.com/Aman-Code31">GitHub <span aria-hidden="true">↗</span></a></div>
+          <div className="actions"><a className="primary" href="#projects">Explore my work <span aria-hidden="true">↓</span></a><a className="secondary" href={content.contact.github}>GitHub <span aria-hidden="true">↗</span></a><a className="secondary" href={content.contact.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a></div>
         </div>
       </section>
       <section id="projects" className="section" aria-labelledby="projects-title">
@@ -119,7 +144,13 @@ export function App() {
         </div>
       </section>
       <section id="contact" className="section contact" aria-labelledby="contact-title">
-        <h2 id="contact-title">Let's connect.</h2><a className="secondary" href="https://github.com/Aman-Code31">Aman-Code31 on GitHub ↗</a>
+        <h2 id="contact-title">Let's connect.</h2>
+        <p className="contact-note">Email is the quickest way to reach me. I'm happy to talk through any project on this page.</p>
+        <div className="contact-links">
+          <a className="contact-card" href={'mailto:' + content.contact.email}><span className="kicker">Email</span><strong>{content.contact.email}</strong><span aria-hidden="true">→</span></a>
+          <a className="contact-card" href={content.contact.linkedin}><span className="kicker">LinkedIn</span><strong>aman-verma109</strong><span aria-hidden="true">↗</span></a>
+          <a className="contact-card" href={content.contact.github}><span className="kicker">GitHub</span><strong>Aman-Code31</strong><span aria-hidden="true">↗</span></a>
+        </div>
       </section>
     </main>
     <footer className="wrap foot"><span>© 2026 Aman Verma</span></footer>

@@ -81,3 +81,41 @@ details[open]{border-color:#5d7f5f}
   .js .project[data-reveal].in:hover{transform:translateY(-4px)}
   @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 }
+
+/* Interactions inspired by the reference portfolios. */
+.word{display:inline-block;white-space:nowrap}
+h1 .char{display:inline-block;background:none;color:inherit}
+h1 .last{background:none;color:var(--accent)}
+h1 .last .char{color:var(--accent)}
+.rotor{display:inline-grid;vertical-align:bottom;color:var(--accent);font-weight:650}
+.rotor>span{grid-area:1/1;opacity:0;transform:translateY(.5em)}
+.rotor>.on{opacity:1;transform:none}
+.top nav .mask{display:block;height:1.5em;overflow:hidden}
+.top nav .inner{display:block}
+.top nav .inner::after{content:attr(data-text);content:attr(data-text) / "";display:block;color:var(--accent)}
+.project,.skill-grid article,.more article{position:relative;overflow:hidden}
+.project::before,.skill-grid article::before,.more article::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(18rem circle at var(--mx,50%) var(--my,0),#c9f39a17,transparent 65%);opacity:0;transition:opacity .3s;pointer-events:none}
+.project:hover::before,.skill-grid article:hover::before,.more article:hover::before{opacity:1}
+#projects{counter-reset:p}
+.project{counter-increment:p}
+.project .kicker::after{content:" / 0" counter(p);color:var(--dim)}
+.timeline{list-style:none;margin:1rem 0 0;padding:0 0 0 1.5rem;border-left:1px solid var(--line);display:grid;gap:1.5rem}
+.timeline li{position:relative;display:grid;gap:.15rem}
+.timeline li::before{content:"";position:absolute;left:calc(-1.5rem - 4.5px);top:.4rem;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px #c9f39a22}
+.timeline time{font:600 .75rem ui-monospace,monospace;letter-spacing:.1em;color:var(--accent)}
+.timeline span{color:var(--dim);font-size:.92rem}
+.more article+article h3:not(:first-child){margin-top:1.25rem}
+@media(prefers-reduced-motion:no-preference){
+  .char{animation:char-in .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * 45ms + 120ms)}
+  @keyframes char-in{from{opacity:0;transform:translateY(.45em) rotate(3deg)}to{opacity:1;transform:none}}
+  .rotor>span{transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+  .top nav .inner{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  .top nav a:hover .inner,.top nav a:focus-visible .inner{transform:translateY(-50%)}
+}
+
+/* Hero fixes: plain text for letters (no gradient clipping), stacked lede. */
+h1 .word,h1 .last{background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;color:inherit}
+h1 .last,h1 .last .char{color:var(--accent)}
+.lede .build{display:block;font-size:clamp(1.4rem,3.4vw,2rem);font-weight:650;line-height:1.3;margin-bottom:.35rem}
+.lede .rest{display:block;color:var(--dim);font-size:1.1rem}
+.lede{max-width:40rem}

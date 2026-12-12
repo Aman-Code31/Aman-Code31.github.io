@@ -42,6 +42,10 @@ function ProjectCard({ project }) {
         {project.metrics && <div className="metrics">{project.metrics.map(m => <div className="metric" key={m.label}><CountUp prefix={m.prefix} value={m.value} suffix={m.suffix} /><span>{m.label}</span></div>)}</div>}
         <h4 className="kicker">Highlights</h4>
         <ul className="highlights">{project.highlights.map(h => <li key={h}>{h}</li>)}</ul>
+        <details className="implementation">
+          <summary>Implementation notes<span className="sr-only"> for {project.name}</span></summary>
+          <dl>{project.implementation.map(([choice, reason]) => <div key={choice}><dt>{choice}</dt><dd>{reason}</dd></div>)}</dl>
+        </details>
       </div>
     </article>
   );

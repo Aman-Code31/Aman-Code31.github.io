@@ -38,6 +38,16 @@
           "suffix": "%",
           "label": "CV processing load reduced"
         }
+      ],
+      "implementation": [
+        [
+          "Ground the interview in the résumé",
+          "FastAPI extracts résumé text before question generation. That gives the model specific projects and tools to ask about instead of relying on a generic interview script."
+        ],
+        [
+          "Keep feedback useful after the session",
+          "Video and answer analysis run separately. The coach can then retrieve a candidate’s stored feedback and turn a general note into something to practise, such as explaining what triggers an API error."
+        ]
       ]
     },
     {
@@ -64,6 +74,16 @@
         "Full-stack stock prediction platform: React front end connected to a FastAPI back end.",
         "Forecasting pipeline that pairs LSTM time-series prediction with FinBERT market sentiment, and uses an LLM to write plain-language market insights.",
         "MongoDB back end with certifi-secured connections; deployed live with the front end on Vercel and the back end tunneled through ngrok."
+      ],
+      "implementation": [
+        [
+          "Keep the two signals separate",
+          "The LSTM reads a sequence of past prices. FinBERT reads the language of headlines. They answer different questions, so the dashboard displays them side by side rather than treating agreement as a buy or sell signal."
+        ],
+        [
+          "Make the data flow explicit",
+          "React calls FastAPI for the project’s analysis, with MongoDB behind the API. The interface separates the forecast, the news sentiment and the written summary so you can tell what each part contributes."
+        ]
       ]
     }
   ],

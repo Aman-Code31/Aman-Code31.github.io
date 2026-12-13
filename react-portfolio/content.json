@@ -70,7 +70,15 @@
           "Make the data flow explicit",
           "The React dashboard sends the ticker to FastAPI. The API can reuse a recent analysis from MongoDB; otherwise it fetches data for both models. The written summary is shown separately from the forecast and sentiment."
         ]
-      ]
+      ],
+      "example": {
+        "label": "Illustrative example · not live data",
+        "forecast": "Higher",
+        "forecastDetail": "In this example, the price model projects a move from 105 to 107 in a fictional price index.",
+        "sentiment": "Negative",
+        "sentimentDetail": "A fictional headline about a delayed product launch gives the news model a negative reading.",
+        "takeaway": "A higher forecast and negative news can both be true. The dashboard can show that disagreement without turning it into a buy or sell recommendation."
+      }
     }
   ],
   "groups": {

@@ -1,6 +1,19 @@
 import React, { useEffect, useState } from 'react';
 import content from './content.json';
 
+function SignalExample({ example }) {
+  return (
+    <figure className="signal-example">
+      <figcaption>{example.label}</figcaption>
+      <dl className="signal-pair">
+        <div><dt>Price forecast · {example.forecast}</dt><dd>{example.forecastDetail}</dd></div>
+        <div><dt>Headline sentiment · {example.sentiment}</dt><dd>{example.sentimentDetail}</dd></div>
+      </dl>
+      <p>{example.takeaway}</p>
+    </figure>
+  );
+}
+
 function ProjectCard({ project }) {
   return (
     <article className="project" id={project.id} aria-labelledby={project.id + '-title'}>
@@ -20,6 +33,7 @@ function ProjectCard({ project }) {
         <details className="implementation">
           <summary>Implementation notes<span className="sr-only"> for {project.name}</span></summary>
           <dl>{project.implementation.map(([choice, reason]) => <div key={choice}><dt>{choice}</dt><dd>{reason}</dd></div>)}</dl>
+          {project.example && <SignalExample example={project.example} />}
         </details>
       </div>
     </article>

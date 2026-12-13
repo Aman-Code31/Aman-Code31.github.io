@@ -1,29 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import content from './content.json';
-
-function CountUp({ prefix = '', value, suffix = '' }) {
-  const [n, setN] = useState(value);
-  const ref = useRef(null);
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-    let raf;
-    setN(0);
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      io.disconnect();
-      const start = performance.now();
-      const tick = now => {
-        const t = Math.min(1, (now - start) / 1100);
-        setN(Math.round(value * (1 - Math.pow(1 - t, 3))));
-        if (t < 1) raf = requestAnimationFrame(tick);
-      };
-      raf = requestAnimationFrame(tick);
-    }, { threshold: 0.6 });
-    io.observe(ref.current);
-    return () => { io.disconnect(); cancelAnimationFrame(raf); };
-  }, [value]);
-  return <strong ref={ref}>{prefix}{n}{suffix}</strong>;
-}
 
 function ProjectCard({ project }) {
   return (
@@ -34,12 +10,11 @@ function ProjectCard({ project }) {
         <p className="dates">{project.dates}</p>
         <p>{project.intro}</p>
         <p>{project.role}{project.id === 'mockstar' && <> <a href="https://github.com/aryanassit/MOCKSTAR#-team">Team credits</a>.</>}</p>
-        {project.id === 'mockstar' && <p><a href="https://github.com/aryanassit/MOCKSTAR/pull/4">Pull request: retrieval-augmented chatbot <span aria-hidden="true">↗</span></a></p>}
+        {project.id === 'mockstar' && <p><a href="https://github.com/aryanassit/MOCKSTAR/pull/4">Merged PR #4: feedback chatbot <span aria-hidden="true">↗</span></a></p>}
         <ul className="tags" aria-label="Technologies">{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
         <a className="project-link" href={project.url}>View {project.name} on GitHub <span aria-hidden="true">↗</span></a>
       </div>
       <div className="p-side">
-        {project.metrics && <div className="metrics">{project.metrics.map(m => <div className="metric" key={m.label}><CountUp prefix={m.prefix} value={m.value} suffix={m.suffix} /><span>{m.label}</span></div>)}</div>}
         <h4 className="kicker">Highlights</h4>
         <ul className="highlights">{project.highlights.map(h => <li key={h}>{h}</li>)}</ul>
         <details className="implementation">

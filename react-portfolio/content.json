@@ -20,24 +20,10 @@
       "url": "https://github.com/Aman-Code31/MOCKSTAR",
       "dates": "Jul 2026 – present",
       "highlights": [
-        "Generates résumé-grounded interview questions and grades spoken video answers with Gemini, plus a dual-engine computer-vision pipeline (MediaPipe and OpenCV) for eye contact and posture.",
-        "RAG chat assistant: vector embeddings and Supabase similarity search ground its answers in the candidate’s own stored interview feedback instead of free-form generation.",
-        "Runs computer-vision and LLM analysis concurrently with Python asyncio, and uses adaptive frame-rate sampling to lighten video processing.",
-        "Self-healing AI layer: queries the available Gemini models and falls back automatically, so grading survives model deprecation and rate limits."
-      ],
-      "metrics": [
-        {
-          "prefix": "~",
-          "value": 50,
-          "suffix": "%",
-          "label": "backend grading latency cut"
-        },
-        {
-          "prefix": "~",
-          "value": 83,
-          "suffix": "%",
-          "label": "CV processing load reduced"
-        }
+        "Uses résumé text to generate tailored questions. Gemini reviews recorded answers; MediaPipe and OpenCV provide separate eye-contact and posture signals.",
+        "Retrieves relevant past interview feedback from Supabase so follow-up questions can refer to earlier sessions.",
+        "Runs vision and answer grading in parallel after recording, and samples video frames rather than processing every frame.",
+        "Tries a fallback Gemini model if the first is unavailable."
       ],
       "implementation": [
         [
@@ -46,7 +32,7 @@
         ],
         [
           "Keep feedback useful after the session",
-          "Video and answer analysis run separately. The coach can then retrieve a candidate’s stored feedback and turn a general note into something to practise, such as explaining what triggers an API error."
+          "Post-recording scoring and the feedback chatbot are separate. The chatbot looks up relevant notes from previous sessions before answering, so a candidate can ask for a practice drill tied to feedback they already received."
         ]
       ]
     },

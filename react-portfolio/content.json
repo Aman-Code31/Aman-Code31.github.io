@@ -54,12 +54,12 @@
         "FinBERT",
         "Vercel"
       ],
-      "url": "https://github.com/Aman-Code31/NueroTrade-AI",
+      "url": "https://github.com/Aman-Code31/NeuroTrade-AI",
       "dates": "Jan 2026 – Apr 2026",
       "highlights": [
         "Full-stack stock prediction platform: React front end connected to a FastAPI back end.",
         "Forecasting pipeline that pairs LSTM time-series prediction with FinBERT market sentiment, and uses an LLM to write plain-language market insights.",
-        "MongoDB back end with certifi-secured connections; deployed live with the front end on Vercel and the back end tunneled through ngrok."
+        "FastAPI uses MongoDB to reuse recent analysis results and avoid repeating data fetches. The public landing page is separate from the sign-in-gated dashboard."
       ],
       "implementation": [
         [
@@ -68,7 +68,7 @@
         ],
         [
           "Make the data flow explicit",
-          "React calls FastAPI for the project’s analysis, with MongoDB behind the API. The interface separates the forecast, the news sentiment and the written summary so you can tell what each part contributes."
+          "The React dashboard sends the ticker to FastAPI. The API can reuse a recent analysis from MongoDB; otherwise it fetches data for both models. The written summary is shown separately from the forecast and sentiment."
         ]
       ]
     }

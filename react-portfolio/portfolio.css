@@ -185,3 +185,9 @@ html{scroll-padding-top:5.25rem}
   .top nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:.3rem}
   .top nav a{justify-content:center;min-width:0;padding:.35rem .1rem;border:1px solid var(--line);border-radius:.55rem;background:var(--panel);color:var(--text);font-size:clamp(.85rem,2.7vw,.92rem);font-weight:650;text-align:center}
 }
+
+/* A bar identifies the current section; a ring identifies keyboard focus. */
+.top nav a{position:relative}
+.top nav a[aria-current="location"]{background:#283b2a;border-color:var(--accent)}
+.top nav a[aria-current="location"]::before{content:"";position:absolute;inset:auto 30% .22rem;height:2px;border-radius:1px;background:var(--accent)}
+.top nav a:focus-visible{outline:2px solid var(--text);outline-offset:2px}

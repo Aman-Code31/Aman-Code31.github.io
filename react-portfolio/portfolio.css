@@ -177,3 +177,11 @@ html{scroll-padding-top:5.25rem}
   .top nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(76%,37rem);gap:.5rem}
   .top nav a{justify-content:center;padding:.35rem .6rem;border:1px solid var(--line);border-radius:.65rem;background:var(--panel);color:var(--text);font-weight:650}
 }
+
+/* Equal-width targets on phones without turning the bar into a tall menu. */
+@media(max-width:39.999rem){
+  html{scroll-padding-top:7.5rem}
+  .top{padding:.5rem clamp(.55rem,3vw,1.25rem);gap:.25rem .75rem}
+  .top nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:.3rem}
+  .top nav a{justify-content:center;min-width:0;padding:.35rem .1rem;border:1px solid var(--line);border-radius:.55rem;background:var(--panel);color:var(--text);font-size:clamp(.85rem,2.7vw,.92rem);font-weight:650;text-align:center}
+}

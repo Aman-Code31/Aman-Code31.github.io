@@ -170,3 +170,10 @@ html{scroll-padding-top:5.25rem}
 .signal-example .signal-pair{grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));max-width:none;margin:.65rem 0}
 .signal-pair>div{padding:.65rem .75rem;border:1px solid var(--line);border-radius:.5rem}
 .signal-example p{margin:.7rem 0 0;font-size:.91rem;color:var(--dim)}
+
+/* Give the primary links the visual weight of the sections they open. */
+@media(min-width:40rem){
+  .top{flex-wrap:nowrap;padding-block:.8rem}
+  .top nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(76%,37rem);gap:.5rem}
+  .top nav a{justify-content:center;padding:.35rem .6rem;border:1px solid var(--line);border-radius:.65rem;background:var(--panel);color:var(--text);font-weight:650}
+}

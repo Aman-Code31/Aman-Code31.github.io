@@ -1,15 +1,26 @@
 # Aman Verma | Developer portfolio
 
-[Visit the live portfolio](https://aman-code31.github.io/) for my work in full-stack AI.
+[Visit the live portfolio](https://aman-code31.github.io/). I build full-stack AI projects, from interview practice to market research.
 
-- [MockStar](https://aman-code31.github.io/#mockstar): A team-built interview practice app with résumé-grounded questions and post-session feedback.
-- [NeuroTrade](https://aman-code31.github.io/#neurotrade): An educational dashboard that pairs LSTM forecasts with news sentiment.
+## Featured work
 
-Each project card shows its highlights up front. Open **Implementation notes** for the engineering choices behind them.
+### MockStar · AI interview practice
 
-## Run locally
+Our team built an app that turns résumé details into practice questions and reviews recorded answers after the session.
 
-The React source lives in [`react-portfolio/`](react-portfolio/). Use Node.js 22.12 or later.
+- [Portfolio case study](https://aman-code31.github.io/#mockstar)
+- [My merged PR: feedback chatbot](https://github.com/aryanassit/MOCKSTAR/pull/4)
+
+### NeuroTrade · Market research dashboard
+
+An educational dashboard that shows LSTM price forecasts separately from FinBERT headline sentiment.
+
+- [Portfolio case study](https://aman-code31.github.io/#neurotrade): open **Implementation notes** for a fictional example that needs no sign-in.
+- [Source code](https://github.com/Aman-Code31/NeuroTrade-AI)
+
+## Develop locally
+
+Use Node.js 22.12 or later. The React source is in [`react-portfolio/`](react-portfolio/).
 
 ```sh
 cd react-portfolio
@@ -17,7 +28,9 @@ npm ci
 npm run dev
 ```
 
-To build and preview the production site:
+## Build and preview
+
+From `react-portfolio/` after installing dependencies:
 
 ```sh
 npm run build

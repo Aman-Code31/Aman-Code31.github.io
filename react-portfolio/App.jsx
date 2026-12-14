@@ -62,7 +62,7 @@ function Letters({ text, from = 0 }) {
 }
 
 function NavLink({ href, label }) {
-  return <a href={href}><span className="mask"><span className="inner" data-text={label}>{label}</span></span></a>;
+  return <a href={href}><span>{label}</span></a>;
 }
 
 function useMotion() {

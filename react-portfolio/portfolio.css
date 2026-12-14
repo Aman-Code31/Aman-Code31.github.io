@@ -70,7 +70,7 @@ details[open]{border-color:#5d7f5f}
 .top.stuck{background:#111816d9;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top nav a[aria-current]{color:var(--text);border-color:var(--accent)}
 @media(prefers-reduced-motion:no-preference){
-  .top,.top nav a,.project,details,.tags li,.primary,.secondary{transition:background .25s,border-color .25s,color .25s,transform .25s,box-shadow .25s}
+  .top,.project,details,.tags li,.primary,.secondary{transition:background .25s,border-color .25s,color .25s,transform .25s,box-shadow .25s}
   .project:hover{transform:translateY(-4px);box-shadow:0 1.2rem 2.4rem -1.2rem #000}
   .primary:hover,.secondary:hover{transform:translateY(-2px)}
   .tags li:hover{border-color:var(--accent);color:var(--text)}
@@ -90,9 +90,6 @@ h1 .last .char{color:var(--accent)}
 .rotor{display:inline-grid;vertical-align:bottom;color:var(--accent);font-weight:650}
 .rotor>span{grid-area:1/1;opacity:0;transform:translateY(.5em)}
 .rotor>.on{opacity:1;transform:none}
-.top nav .mask{display:block;height:1.5em;overflow:hidden}
-.top nav .inner{display:block}
-.top nav .inner::after{content:attr(data-text);content:attr(data-text) / "";display:block;color:var(--accent)}
 .project,.skill-grid article,.more article{position:relative;overflow:hidden}
 .project::before,.skill-grid article::before,.more article::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(18rem circle at var(--mx,50%) var(--my,0),#c9f39a17,transparent 65%);opacity:0;transition:opacity .3s;pointer-events:none}
 .project:hover::before,.skill-grid article:hover::before,.more article:hover::before{opacity:1}
@@ -109,8 +106,6 @@ h1 .last .char{color:var(--accent)}
   .char{animation:char-in .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * 45ms + 120ms)}
   @keyframes char-in{from{opacity:0;transform:translateY(.45em) rotate(3deg)}to{opacity:1;transform:none}}
   .rotor>span{transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
-  .top nav .inner{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-  .top nav a:hover .inner,.top nav a:focus-visible .inner{transform:translateY(-50%)}
 }
 
 /* Hero fixes: plain text for letters (no gradient clipping), stacked lede. */
@@ -191,3 +186,16 @@ html{scroll-padding-top:5.25rem}
 .top nav a[aria-current="location"]{background:#283b2a;border-color:var(--accent)}
 .top nav a[aria-current="location"]::before{content:"";position:absolute;inset:auto 30% .22rem;height:2px;border-radius:1px;background:var(--accent)}
 .top nav a:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+
+/* Move the card, not the label. Nothing moves with reduced motion. */
+.top nav a:active{background:#304637}
+@media(hover:hover) and (pointer:fine){
+  .top nav a:hover{background:#243329;border-color:var(--accent)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .top nav a{transition:background-color .16s ease,border-color .16s ease,transform .16s ease}
+  .top nav a:active{transform:translateY(1px)}
+  @media(hover:hover) and (pointer:fine){
+    .top nav a:hover:not(:active){transform:translateY(-2px)}
+  }
+}

@@ -1,6 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import content from './content.json';
 
+function Arrow({ down = false }) {
+  return <svg aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ verticalAlign: '-.13em' }}><path d={down ? 'M4 4l8 8M6 12h6V6' : 'M4 12l8-8M6 4h6v6'} /></svg>;
+}
+
 function SignalExample({ example }) {
   return (
     <figure className="signal-example">
@@ -23,9 +27,9 @@ function ProjectCard({ project }) {
         <p className="dates">{project.dates}</p>
         <p>{project.intro}</p>
         <p>{project.role}{project.id === 'mockstar' && <> <a href="https://github.com/aryanassit/MOCKSTAR#-team">Team credits</a>.</>}</p>
-        {project.id === 'mockstar' && <p><a href="https://github.com/aryanassit/MOCKSTAR/pull/4">Merged PR #4: feedback chatbot <span aria-hidden="true">↗</span></a></p>}
+        {project.id === 'mockstar' && <p><a href="https://github.com/aryanassit/MOCKSTAR/pull/4">Merged PR #4: feedback chatbot <span aria-hidden="true"><Arrow /></span></a></p>}
         <ul className="tags" aria-label="Technologies">{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
-        <a className="project-link" href={project.url}>View {project.name} on GitHub <span aria-hidden="true">↗</span></a>
+        <a className="project-link" href={project.url}>View {project.name} on GitHub <span aria-hidden="true"><Arrow /></span></a>
       </div>
       <div className="p-side">
         <h4 className="kicker">Highlights</h4>
@@ -65,6 +69,28 @@ function NavLink({ href, label }) {
   return <a href={href}><span>{label}</span></a>;
 }
 
+const routes = [
+  { id: 'projects', label: 'Work', cue: 'See the builds', detail: 'AI interview practice and a market research dashboard.', tone: 'violet' },
+  { id: 'skills', label: 'Skills', cue: 'Explore the stack', detail: 'AI models, web apps, and the tools behind them.', tone: 'cyan' },
+  { id: 'education', label: 'Education', cue: 'See the timeline', detail: 'Computer science, coursework, and certifications.', tone: 'amber' },
+  { id: 'contact', label: 'Contact', cue: 'Get in touch', detail: 'Find my GitHub, LinkedIn, and email.', tone: 'mint' },
+];
+
+function SectionCards() {
+  return (
+    <nav className="section-cards" aria-label="Explore the portfolio">
+      {routes.map(({ id, label, cue, detail, tone }, i) => (
+        <a className={'section-card ' + tone} href={'#' + id} key={id}>
+          <span className="route-number" aria-hidden="true">0{i + 1} /</span>
+          <span className="route-name">{label}</span>
+          <span className="route-detail">{detail}</span>
+          <span className="route-cue">{cue} <Arrow down /></span>
+        </a>
+      ))}
+    </nav>
+  );
+}
+
 function useMotion() {
   useEffect(() => {
     const root = document.documentElement;
@@ -73,6 +99,10 @@ function useMotion() {
     const header = document.querySelector('.top');
     const links = [...document.querySelectorAll('.top nav a')];
     const sections = links.map(link => document.getElementById(link.hash.slice(1))).filter(Boolean);
+    const syncClearance = () => {
+      if (header) root.style.setProperty('--sticky-clearance', Math.ceil(header.getBoundingClientRect().height + 14) + 'px');
+    };
+    syncClearance();
     let current;
     let frame = 0;
     const update = () => {
@@ -97,7 +127,8 @@ function useMotion() {
     const queueUpdate = () => { if (!frame) frame = requestAnimationFrame(update); };
     update();
     window.addEventListener('scroll', queueUpdate, { passive: true });
-    window.addEventListener('resize', queueUpdate);
+    const onResize = () => { syncClearance(); queueUpdate(); };
+    window.addEventListener('resize', onResize);
     window.addEventListener('hashchange', queueUpdate);
     const spot = e => { const c = e.target.closest?.('.project, .skill-grid article, .more article'); if (!c) return; const r = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px'); };
     document.addEventListener('pointermove', spot, { passive: true });
@@ -111,7 +142,7 @@ function useMotion() {
       }), { threshold: 0.12 });
       items.forEach(el => reveal.observe(el));
     }
-    return () => { window.removeEventListener('scroll', queueUpdate); window.removeEventListener('resize', queueUpdate); window.removeEventListener('hashchange', queueUpdate); cancelAnimationFrame(frame); document.removeEventListener('pointermove', spot); reveal?.disconnect(); };
+    return () => { window.removeEventListener('scroll', queueUpdate); window.removeEventListener('resize', onResize); window.removeEventListener('hashchange', queueUpdate); cancelAnimationFrame(frame); document.removeEventListener('pointermove', spot); reveal?.disconnect(); };
   }, []);
 }
 
@@ -122,17 +153,19 @@ export function App() {
     <a className="skip" href="#main">Skip to content</a>
     <header className="top">
       <a className="wordmark" href="#top" aria-label="Aman Verma home">AV<span>.</span></a>
-      <nav aria-label="Main navigation"><NavLink href="#projects" label="Work" /><NavLink href="#skills" label="Skills" /><NavLink href="#education" label="Education" /><NavLink href="#contact" label="Contact" /></nav>
+      <nav aria-label="Main navigation">{routes.map(({ id, label }) => <NavLink key={id} href={'#' + id} label={label} />)}</nav>
     </header>
     <main id="main" tabIndex="-1" className="wrap">
       <section className="hero" id="top" aria-labelledby="hero-title">
         <div>
+          <p className="intro-label">Computer science / AI &amp; full-stack</p>
           <h1 id="hero-title" aria-label="Aman Verma."><Letters text="Aman" /> <span className="last"><Letters text="Verma." from={4} /></span></h1>
           <p className="lede"><span className="build">I build <Rotor /></span><span className="rest">From the API and model pipeline to the screen people actually use.</span></p>
           <p className="meta">B.Tech Computer Science, K.R. Mangalam University </p>
-          <div className="actions"><a className="primary" href="#projects">Explore my work <span aria-hidden="true">↓</span></a><a className="secondary" href={content.contact.github}>GitHub <span aria-hidden="true">↗</span></a><a className="secondary" href={content.contact.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a></div>
+          <div className="actions"><a className="secondary" href={content.contact.github}>GitHub <span aria-hidden="true"><Arrow /></span></a><a className="secondary" href={content.contact.linkedin}>LinkedIn <span aria-hidden="true"><Arrow /></span></a></div>
         </div>
       </section>
+      <SectionCards />
       <section id="projects" className="section" aria-labelledby="projects-title">
         <h2 id="projects-title">Selected work</h2>
         {content.projects.map(project => <ProjectCard project={project} key={project.id} />)}
@@ -161,8 +194,8 @@ export function App() {
         <p className="contact-note">Email is the quickest way to reach me. I'm happy to talk through any project on this page.</p>
         <div className="contact-links">
           <a className="contact-card" href={'mailto:' + content.contact.email}><span className="kicker">Email</span><strong>{content.contact.email}</strong><span aria-hidden="true">→</span></a>
-          <a className="contact-card" href={content.contact.linkedin}><span className="kicker">LinkedIn</span><strong>aman-verma109</strong><span aria-hidden="true">↗</span></a>
-          <a className="contact-card" href={content.contact.github}><span className="kicker">GitHub</span><strong>Aman-Code31</strong><span aria-hidden="true">↗</span></a>
+          <a className="contact-card" href={content.contact.linkedin}><span className="kicker">LinkedIn</span><strong>aman-verma109</strong><span aria-hidden="true"><Arrow /></span></a>
+          <a className="contact-card" href={content.contact.github}><span className="kicker">GitHub</span><strong>Aman-Code31</strong><span aria-hidden="true"><Arrow /></span></a>
         </div>
       </section>
     </main>

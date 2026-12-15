@@ -166,36 +166,41 @@ html{scroll-padding-top:5.25rem}
 .signal-pair>div{padding:.65rem .75rem;border:1px solid var(--line);border-radius:.5rem}
 .signal-example p{margin:.7rem 0 0;font-size:.91rem;color:var(--dim)}
 
-/* Give the primary links the visual weight of the sections they open. */
-@media(min-width:40rem){
-  .top{flex-wrap:nowrap;padding-block:.8rem}
-  .top nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:min(76%,37rem);gap:.5rem}
-  .top nav a{justify-content:center;padding:.35rem .6rem;border:1px solid var(--line);border-radius:.65rem;background:var(--panel);color:var(--text);font-weight:650}
+/* The landing cards carry the color; the sticky nav stays compact. */
+:root{--bg:#101020;--text:#f8f6ff;--dim:#c3c2d6;--accent:#d9c8ff;--line:#3c3b56;--panel:#1b1b30}
+body{background:radial-gradient(ellipse 85% 39rem at 79% -4rem,#302248 0%,transparent 90%),var(--bg)}
+.skip{z-index:20}
+.wordmark span{background:none;color:var(--accent)}
+.top{padding-block:.48rem}
+.top.stuck{background:#101020f5}
+.top nav{gap:clamp(.25rem,1.6vw,1rem);align-items:center}
+.top nav a{padding:.15rem .35rem;border-bottom:2px solid transparent;font-weight:650}
+.top nav a[aria-current="location"]{border-bottom-color:var(--accent)}
+@media(max-width:36rem){
+  .top nav{width:auto;gap:.06rem .26rem;justify-content:flex-start}
+  .top nav a{padding-inline:.2rem;font-size:.82rem}
 }
-
-/* Equal-width targets on phones without turning the bar into a tall menu. */
-@media(max-width:39.999rem){
-  html{scroll-padding-top:7.5rem}
-  .top{padding:.5rem clamp(.55rem,3vw,1.25rem);gap:.25rem .75rem}
-  .top nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:.3rem}
-  .top nav a{justify-content:center;min-width:0;padding:.35rem .1rem;border:1px solid var(--line);border-radius:.55rem;background:var(--panel);color:var(--text);font-size:clamp(.85rem,2.7vw,.92rem);font-weight:650;text-align:center}
-}
-
-/* A bar identifies the current section; a ring identifies keyboard focus. */
-.top nav a{position:relative}
-.top nav a[aria-current="location"]{background:#283b2a;border-color:var(--accent)}
-.top nav a[aria-current="location"]::before{content:"";position:absolute;inset:auto 30% .22rem;height:2px;border-radius:1px;background:var(--accent)}
-.top nav a:focus-visible{outline:2px solid var(--text);outline-offset:2px}
-
-/* Move the card, not the label. Nothing moves with reduced motion. */
-.top nav a:active{background:#304637}
-@media(hover:hover) and (pointer:fine){
-  .top nav a:hover{background:#243329;border-color:var(--accent)}
-}
-@media(prefers-reduced-motion:no-preference){
-  .top nav a{transition:background-color .16s ease,border-color .16s ease,transform .16s ease}
-  .top nav a:active{transform:translateY(1px)}
-  @media(hover:hover) and (pointer:fine){
-    .top nav a:hover:not(:active){transform:translateY(-2px)}
-  }
+html{scroll-padding-top:var(--sticky-clearance,5.25rem)}
+@media(max-width:36rem){html{scroll-padding-top:var(--sticky-clearance,7.5rem)}}
+.hero{padding-block:clamp(2.4rem,6.8vw,5.4rem) clamp(1.6rem,4.4vw,3.45rem)}
+.intro-label{color:var(--accent);font:700 .76rem/1.5 ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+h1{font-size:clamp(2.9rem,10vw,8rem);letter-spacing:-.075em;line-height:.96}
+.project{background:linear-gradient(160deg,var(--panel),#151525)}
+.section-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem;margin-bottom:clamp(2.2rem,6vw,4.4rem)}
+.section-card{position:relative;isolation:isolate;display:grid;grid-template-rows:auto auto 1fr auto;gap:.4rem;min-height:12rem;padding:clamp(.78rem,2vw,1.5rem);border:1px solid #ffffff48;border-radius:1.15rem;color:#211731;text-decoration:none;background:linear-gradient(148deg,var(--light),var(--tone));box-shadow:inset 0 1px #ffffff8c,0 1.4rem 2rem -1.7rem var(--tone);overflow:hidden}
+.section-card::before{content:"";position:absolute;z-index:-1;width:9rem;aspect-ratio:1;right:-3.5rem;bottom:-4rem;border-radius:50%;border:1px solid #231b5429;box-shadow:0 0 0 1.1rem #231b5412,0 0 0 2.2rem #231b540c;pointer-events:none}
+.section-card.violet{--light:#ebddff;--tone:#bda3fb}
+.section-card.cyan{--light:#d2f7ff;--tone:#83d9ee}
+.section-card.amber{--light:#fff1c9;--tone:#f3ca78}
+.section-card.mint{--light:#e3ffe7;--tone:#92ddba}
+.section-card:hover{color:#211731;box-shadow:inset 0 1px #ffffff8c,0 1.2rem 2rem -1.15rem var(--tone)}
+.section-card:focus-visible{outline-color:#fff}
+.route-number{font:700 .77rem/1.4 ui-monospace,monospace;letter-spacing:.1em}
+.route-name{font-size:clamp(1.1rem,3.2vw,1.9rem);font-weight:850;line-height:1.15;letter-spacing:-.04em;overflow-wrap:anywhere}
+.route-detail{font-size:.87rem;line-height:1.46}
+.route-cue{margin-top:.55rem;font-size:.79rem;font-weight:800;text-decoration:underline;text-underline-offset:.22em}
+@media(max-width:54rem){.section-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.section-card{min-height:10rem}}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
+  .section-card{transition:transform .2s ease,box-shadow .2s ease}
+  .section-card:hover{transform:translateY(-4px)}
 }

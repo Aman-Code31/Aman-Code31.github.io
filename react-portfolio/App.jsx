@@ -146,6 +146,51 @@ function useMotion() {
   }, []);
 }
 
+const skillAreas = [
+  {
+    id: 'ai', title: 'AI & machine learning', groups: ['AI & ML'],
+    description: 'I use Gemini and retrieval to work with text, OpenCV and MediaPipe for video signals, and LSTM and FinBERT to read two different kinds of market data.',
+    links: [['mockstar', 'MockStar: interview feedback'], ['neurotrade', 'NeuroTrade: forecast and sentiment']],
+  },
+  {
+    id: 'web', title: 'Full-stack development', groups: ['Web'],
+    description: 'I build React and Next.js interfaces, style them with Tailwind CSS, and connect them to Python APIs with FastAPI.',
+    links: [['mockstar', 'See MockStar’s app and API']],
+  },
+  {
+    id: 'code', title: 'Languages & problem-solving', groups: ['Languages'],
+    description: 'I use C++ for data structures and algorithms practice, Python for models and APIs, and JavaScript and TypeScript for the web.',
+    links: [['education', 'See coursework and practice']],
+  },
+  {
+    id: 'data', title: 'Data, deployment & tools', groups: ['Data & cloud', 'Tools'],
+    description: 'I use Supabase for interview feedback and MongoDB for NeuroTrade’s saved results. Git and GitHub help me track and review changes.',
+    links: [['neurotrade', 'See NeuroTrade’s stack']],
+  },
+];
+
+function TechnicalSkills() {
+  return (
+    <section id="skills" className="section" aria-labelledby="skills-title">
+      <p className="skills-eyebrow">The stack behind the work</p>
+      <h2 id="skills-title">Technical skills</h2>
+      <div className="skill-grid">
+        {skillAreas.map(({ id, title, groups, description, links }) => (
+          <article key={id} className={'skill-card ' + id}>
+            <h3>{title}</h3>
+            <p>{description}</p>
+            {groups.map(group => (
+              <ul key={group} className="tags" aria-label={group}>{content.groups[group].map(skill => <li key={skill}>{skill}</li>)}</ul>
+            ))}
+            <ul className="skill-links">{links.map(([target, label]) => <li key={target}><a href={'#' + target}>{label} <span aria-hidden="true"><Arrow /></span></a></li>)}</ul>
+          </article>
+        ))}
+      </div>
+      <div className="collaboration"><h3>How I work</h3><ul className="tags">{content.groups['Soft skills'].map(skill => <li key={skill}>{skill}</li>)}</ul></div>
+    </section>
+  );
+}
+
 export function App() {
   useMotion();
   return <>
@@ -170,10 +215,7 @@ export function App() {
         <h2 id="projects-title">Selected work</h2>
         {content.projects.map(project => <ProjectCard project={project} key={project.id} />)}
       </section>
-      <section id="skills" className="section" aria-labelledby="skills-title">
-        <h2 id="skills-title">Technical skills</h2>
-        <div className="skill-grid">{Object.entries(content.groups).map(([group, skills]) => <article key={group}><h3>{group}</h3><ul className="tags">{skills.map(skill => <li key={skill}>{skill}</li>)}</ul></article>)}</div>
-      </section>
+      <TechnicalSkills />
       <section id="education" className="section" aria-labelledby="education-title">
         <h2 id="education-title">Education &amp; journey</h2>
         <div className="more">

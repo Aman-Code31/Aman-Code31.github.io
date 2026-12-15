@@ -204,3 +204,24 @@ h1{font-size:clamp(2.9rem,10vw,8rem);letter-spacing:-.075em;line-height:.96}
   .section-card{transition:transform .2s ease,box-shadow .2s ease}
   .section-card:hover{transform:translateY(-4px)}
 }
+
+/* Skills are grouped by what they enable, with links to real work. */
+.skills-eyebrow{font:700 .75rem/1.4 ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:#a9e5f8;margin-bottom:.65rem}
+#skills h2{font-size:clamp(2rem,5.8vw,3.8rem);line-height:1.05}
+.skill-grid{grid-template-columns:minmax(0,1.23fr) minmax(0,1fr);gap:.85rem}
+.skill-grid .skill-card{display:flex;flex-direction:column;align-items:flex-start;gap:.75rem;min-width:0;padding:clamp(1.1rem,3vw,2rem);border:1px solid var(--edge);border-top:3px solid var(--skill);border-radius:1.05rem;background:linear-gradient(143deg,var(--tint),var(--panel))}
+.skill-card.ai{--skill:#e0c9ff;--edge:#695085;--tint:#352248}
+.skill-card.web{--skill:#abedff;--edge:#426679;--tint:#203d51}
+.skill-card.code{--skill:#ffe0a5;--edge:#745c42;--tint:#3b2c35}
+.skill-card.data{--skill:#b3f4d1;--edge:#416d62;--tint:#203d3c}
+.skill-grid .skill-card::before{display:none}
+.skill-grid .skill-card h3{margin:0;color:var(--skill);font-size:clamp(1.26rem,3.3vw,1.8rem);letter-spacing:-.033em;line-height:1.16}
+.skill-card p{color:var(--text);max-width:49ch;font-size:.94rem}
+.skill-card .tags{gap:.35rem}
+.skill-card .tags li{padding:.18rem .58rem;background:#101020a6;border-color:var(--edge);color:var(--text)}
+.skill-links{list-style:none;padding:0;margin:auto 0 0;display:flex;flex-wrap:wrap;gap:0 .9rem}
+.skill-links a{display:inline-flex;align-items:center;gap:.35em;min-height:2.75rem;color:var(--skill);font-size:.87rem;font-weight:700;overflow-wrap:anywhere}
+.skill-links a:hover{color:var(--text)}
+.collaboration{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem 1rem;margin-top:.9rem;padding:1rem 1.2rem;border:1px solid var(--line);border-radius:.8rem;background:var(--panel)}
+.collaboration h3{font-size:1rem}
+@media(max-width:43rem){.skill-grid{grid-template-columns:minmax(0,1fr)}}

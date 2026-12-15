@@ -39,4 +39,9 @@ npm run preview
 
 The production build prerenders HTML into `react-portfolio/dist/`.
 
-Design references: [Developer Portfolios](https://github.com/emmabostian/developer-portfolios) and [Brittany Chiang’s portfolio](https://brittanychiang.com/#projects).
+## Design references
+
+- [Juncie](https://juncie.com/): A compact menu alongside large cards that tell visitors where each link goes.
+- [Cian Goon](https://www.ciangoon.dev/): Clearly grouped technologies with related project work.
+- [Varun Chauhan](https://varun.page/): Oversized opening type and confident color.
+- [Developer Portfolios](https://github.com/emmabostian/developer-portfolios) and [Brittany Chiang](https://brittanychiang.com/#projects): Readable project summaries and technology tags.

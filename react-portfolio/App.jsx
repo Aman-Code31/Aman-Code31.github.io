@@ -197,7 +197,6 @@ export function App() {
     <div id="progress" className="progress" aria-hidden="true" />
     <a className="skip" href="#main">Skip to content</a>
     <header className="top">
-      <a className="wordmark" href="#top" aria-label="Aman Verma home">AV<span>.</span></a>
       <nav aria-label="Main navigation">{routes.map(({ id, label }) => <NavLink key={id} href={'#' + id} label={label} />)}</nav>
     </header>
     <main id="main" tabIndex="-1" className="wrap">

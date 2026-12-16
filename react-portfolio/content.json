@@ -59,7 +59,7 @@
       "highlights": [
         "Full-stack stock prediction platform: React front end connected to a FastAPI back end.",
         "Forecasting pipeline that pairs LSTM time-series prediction with FinBERT market sentiment, and uses an LLM to write plain-language market insights.",
-        "FastAPI uses MongoDB to reuse recent analysis results and avoid repeating data fetches. The public landing page is separate from the sign-in-gated dashboard."
+        "MongoDB stores saved predictions for the signed-in user’s history. The public landing page is separate from the sign-in-gated dashboard."
       ],
       "implementation": [
         [
@@ -68,7 +68,7 @@
         ],
         [
           "Make the data flow explicit",
-          "The React dashboard sends the ticker to FastAPI. The API can reuse a recent analysis from MongoDB; otherwise it fetches data for both models. The written summary is shown separately from the forecast and sentiment."
+          "The React dashboard sends the ticker to FastAPI. The API fetches market prices and headlines for the analysis. Saving a result is a separate action that adds it to the user’s MongoDB-backed history. The written summary is shown separately from the two signals."
         ]
       ],
       "example": {

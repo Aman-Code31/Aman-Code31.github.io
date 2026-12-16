@@ -18,6 +18,20 @@ function SignalExample({ example }) {
   );
 }
 
+function CoachExample() {
+  return (
+    <figure id="mockstar-coach-example" className="coach-example">
+      <figcaption>MockStar Coach · fictional example</figcaption>
+      <dl>
+        <div><dt>Saved interview note</dt><dd>Named the cache but didn’t explain invalidation.</dd></div>
+        <div><dt>Candidate asks</dt><dd>What should I practice next?</dd></div>
+        <div><dt>Example practice drill</dt><dd>Explain when a cached response goes stale, how you would refresh it, and one trade-off.</dd></div>
+      </dl>
+      <p>No recording or sign-in is needed to read this example.</p>
+    </figure>
+  );
+}
+
 function ProjectCard({ project }) {
   return (
     <article className="project" id={project.id} aria-labelledby={project.id + '-title'}>
@@ -34,6 +48,7 @@ function ProjectCard({ project }) {
       <div className="p-side">
         <h4 className="kicker">Highlights</h4>
         <ul className="highlights">{project.highlights.map(h => <li key={h}>{h}</li>)}</ul>
+        {project.id === 'mockstar' && <CoachExample />}
         <details className="implementation">
           <summary>Implementation notes<span className="sr-only"> for {project.name}</span></summary>
           <dl>{project.implementation.map(([choice, reason]) => <div key={choice}><dt>{choice}</dt><dd>{reason}</dd></div>)}</dl>

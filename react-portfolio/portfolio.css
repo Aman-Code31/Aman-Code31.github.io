@@ -265,3 +265,12 @@ h1 .glyph{display:inline-block;background:none;color:inherit}
   .hero-pointer::after{width:2rem;height:2rem;border:1px solid #d1baff69;box-shadow:0 0 1rem #b277ff34}
   .hero[data-pointer]>.hero-pointer{opacity:1}
 }
+
+
+.coach-example{margin:.25rem 0 0;padding:clamp(.8rem,2.6vw,1.15rem);border:1px solid #665386;border-radius:.85rem;background:linear-gradient(145deg,#302240,var(--panel))}
+.coach-example figcaption{color:#e9d6ff;font-weight:800;font-size:.86rem}
+.coach-example dl{gap:.63rem;margin:.65rem 0}
+.coach-example dt{color:var(--text);font-size:.82rem}
+.coach-example dd,.coach-example p{font-size:.87rem;color:var(--dim)}
+.coach-example:target{outline:2px solid var(--accent);outline-offset:3px}
+.project:has(.coach-example:target){opacity:1;transform:none;transition:none}

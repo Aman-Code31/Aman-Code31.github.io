@@ -9,6 +9,7 @@
 Our team built an app that turns résumé details into practice questions and reviews recorded answers after the session.
 
 - [Portfolio case study](https://aman-code31.github.io/#mockstar)
+- [Fictional Coach walkthrough](https://aman-code31.github.io/#mockstar-coach-example)
 - [My merged PR: feedback chatbot](https://github.com/aryanassit/MOCKSTAR/pull/4)
 
 ### NeuroTrade · Market research dashboard

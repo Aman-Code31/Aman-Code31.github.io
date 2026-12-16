@@ -239,6 +239,10 @@ h1 .glyph{display:inline-block;background:none;color:inherit}
   @keyframes name-wave{0%,100%{transform:none}45%{transform:translateY(-.12em) rotate(-3deg)}}
 }
 
+.build .rotor{max-width:100%;vertical-align:baseline}
+.build .rotor>span{min-width:0}
+@media(prefers-reduced-motion:reduce){.build .rotor>span{transform:none}}
+
 .contact h2{font-size:clamp(2.3rem,6vw,4.4rem);line-height:1.04}
 .contact-links{gap:.8rem}
 .contact-card{grid-template-rows:auto 1fr;gap:.75rem;min-height:10rem;padding:clamp(1.05rem,2.8vw,1.7rem);border:1px solid var(--contact-line);border-radius:1.15rem;background:linear-gradient(145deg,var(--contact-bg),var(--panel));color:var(--text)}

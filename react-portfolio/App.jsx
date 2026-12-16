@@ -50,10 +50,10 @@ function Rotor() {
   const [i, setI] = useState(0);
   useEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (motion.matches) return;
-    const first = setTimeout(() => setI(1), 1600);
-    const last = setTimeout(() => setI(0), 3200);
-    const stop = () => { clearTimeout(first); clearTimeout(last); };
+    const timers = motion.matches ? [] : [1, 2, 3, 0].map((word, step) =>
+      setTimeout(() => setI(word), 1450 * (step + 1))
+    );
+    const stop = () => timers.forEach(clearTimeout);
     const onPreference = () => { if (motion.matches) { stop(); setI(0); } };
     motion.addEventListener('change', onPreference);
     return () => { stop(); motion.removeEventListener('change', onPreference); };
@@ -204,7 +204,7 @@ export function App() {
         <div>
           <p className="intro-label">Computer science / AI &amp; full-stack</p>
           <h1 id="hero-title" aria-label="Aman Verma."><Letters text="Aman" /> <span className="last"><Letters text="Verma." from={4} /></span></h1>
-          <p className="lede"><span className="build">I build <Rotor /></span><span className="rest">From the API and model pipeline to the screen people actually use.</span></p>
+          <p className="lede"><span className="build"><span className="build-prefix">I build</span>{' '}<Rotor /></span><span className="rest">From the API and model pipeline to the screen people actually use.</span></p>
           <p className="meta">B.Tech Computer Science, K.R. Mangalam University </p>
           <div className="actions"><a className="secondary" href={content.contact.github}>GitHub <span aria-hidden="true"><Arrow /></span></a><a className="secondary" href={content.contact.linkedin}>LinkedIn <span aria-hidden="true"><Arrow /></span></a></div>
         </div>

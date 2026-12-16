@@ -91,6 +91,50 @@ function SectionCards() {
   );
 }
 
+function useHeroPointer() {
+  useEffect(() => {
+    const hero = document.getElementById('top');
+    if (!hero) return;
+    const motion = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+    let frame = 0;
+    let x = 0;
+    let y = 0;
+    const reset = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      hero.removeAttribute('data-pointer');
+    };
+    const paint = () => {
+      frame = 0;
+      const box = hero.getBoundingClientRect();
+      hero.style.setProperty('--hero-x', (x - box.left) + 'px');
+      hero.style.setProperty('--hero-y', (y - box.top) + 'px');
+      hero.setAttribute('data-pointer', '');
+    };
+    const move = event => {
+      if (!motion.matches || event.pointerType !== 'mouse') { reset(); return; }
+      x = event.clientX;
+      y = event.clientY;
+      if (!frame) frame = requestAnimationFrame(paint);
+    };
+    hero.addEventListener('pointermove', move, { passive: true });
+    hero.addEventListener('pointerleave', reset);
+    hero.addEventListener('pointercancel', reset);
+    window.addEventListener('blur', reset);
+    window.addEventListener('scroll', reset, { passive: true });
+    motion.addEventListener('change', reset);
+    return () => {
+      reset();
+      hero.removeEventListener('pointermove', move);
+      hero.removeEventListener('pointerleave', reset);
+      hero.removeEventListener('pointercancel', reset);
+      window.removeEventListener('blur', reset);
+      window.removeEventListener('scroll', reset);
+      motion.removeEventListener('change', reset);
+    };
+  }, []);
+}
+
 function useMotion() {
   useEffect(() => {
     const root = document.documentElement;
@@ -193,6 +237,7 @@ function TechnicalSkills() {
 
 export function App() {
   useMotion();
+  useHeroPointer();
   return <>
     <div id="progress" className="progress" aria-hidden="true" />
     <a className="skip" href="#main">Skip to content</a>
@@ -201,6 +246,7 @@ export function App() {
     </header>
     <main id="main" tabIndex="-1" className="wrap">
       <section className="hero" id="top" aria-labelledby="hero-title">
+        <div className="hero-pointer" aria-hidden="true" />
         <div>
           <p className="intro-label">Computer science / AI &amp; full-stack</p>
           <h1 id="hero-title" aria-label="Aman Verma."><Letters text="Aman" /> <span className="last"><Letters text="Verma." from={4} /></span></h1>

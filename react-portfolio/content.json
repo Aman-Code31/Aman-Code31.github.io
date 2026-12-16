@@ -18,7 +18,7 @@
         "MediaPipe"
       ],
       "url": "https://github.com/Aman-Code31/MOCKSTAR",
-      "dates": "Jul 2026 – present",
+      "dates": "Team build · August 2026 · ongoing",
       "highlights": [
         "Uses résumé text to generate tailored questions. Gemini reviews recorded answers; MediaPipe and OpenCV provide separate eye-contact and posture signals.",
         "Retrieves relevant past interview feedback from Supabase so follow-up questions can refer to earlier sessions.",
@@ -150,9 +150,9 @@
       "Udemy (Krish Naik)"
     ],
     [
-      "Jul 2026",
+      "August 2026",
       "MockStar",
-      "Started building · ongoing"
+      "Built with the team · ongoing"
     ]
   ],
   "contact": {

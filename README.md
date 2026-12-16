@@ -38,7 +38,7 @@ npm run build
 npm run preview
 ```
 
-The production build prerenders HTML into `react-portfolio/dist/`.
+The production build prerenders HTML into `react-portfolio/dist/`. Run `npm test` from `react-portfolio/` to rebuild and check that the main links, hero, and contact actions are available before React starts.
 
 ## Design references
 

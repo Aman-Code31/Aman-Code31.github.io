@@ -235,9 +235,9 @@ export function App() {
         <h2 id="contact-title">Let's connect.</h2>
         <p className="contact-note">Email is the quickest way to reach me. I'm happy to talk through any project on this page.</p>
         <div className="contact-links">
-          <a className="contact-card" href={'mailto:' + content.contact.email}><span className="kicker">Email</span><strong>{content.contact.email}</strong><span aria-hidden="true">→</span></a>
-          <a className="contact-card" href={content.contact.linkedin}><span className="kicker">LinkedIn</span><strong>aman-verma109</strong><span aria-hidden="true"><Arrow /></span></a>
-          <a className="contact-card" href={content.contact.github}><span className="kicker">GitHub</span><strong>Aman-Code31</strong><span aria-hidden="true"><Arrow /></span></a>
+          <a className="contact-card email" href={'mailto:' + content.contact.email}><span className="contact-channel">Email</span><strong>Send an email</strong><span aria-hidden="true"><Arrow /></span></a>
+          <a className="contact-card linkedin" href={content.contact.linkedin}><span className="contact-channel">LinkedIn</span><strong>Connect on LinkedIn</strong><span aria-hidden="true"><Arrow /></span></a>
+          <a className="contact-card github" href={content.contact.github}><span className="contact-channel">GitHub</span><strong>View GitHub</strong><span aria-hidden="true"><Arrow /></span></a>
         </div>
       </section>
     </main>

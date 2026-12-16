@@ -62,7 +62,7 @@ function Rotor() {
 }
 
 function Letters({ text, from = 0 }) {
-  return <span className="word" aria-hidden="true">{[...text].map((c, k) => <span className="char" style={{ '--i': k + from }} key={k}>{c}</span>)}</span>;
+  return <span className="word" aria-hidden="true">{[...text].map((c, k) => <span className="char" style={{ '--i': k + from }} key={k}><span className="glyph">{c}</span></span>)}</span>;
 }
 
 function NavLink({ href, label }) {

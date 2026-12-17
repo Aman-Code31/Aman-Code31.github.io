@@ -257,13 +257,13 @@ h1 .glyph{display:inline-block;background:none;color:inherit}
 
 /* Decorative only: the native pointer still indicates links and text. */
 .hero{position:relative;isolation:isolate}
-.hero>.hero-pointer{display:none;animation:none;pointer-events:none}
+.page-pointer{display:none;animation:none;pointer-events:none}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-  .hero>.hero-pointer{display:block;position:absolute;inset:0;z-index:-1;opacity:0;overflow:clip;transition:opacity .22s ease}
-  .hero-pointer::before,.hero-pointer::after{content:"";position:absolute;top:0;left:0;transform:translate(var(--hero-x,0px),var(--hero-y,0px)) translate(-50%,-50%);border-radius:50%}
-  .hero-pointer::before{width:min(37rem,95vw);aspect-ratio:1;background:radial-gradient(circle,#8b60de39 0%,#6e46bb23 36%,transparent 70%)}
-  .hero-pointer::after{width:2rem;height:2rem;border:1px solid #d1baff69;box-shadow:0 0 1rem #b277ff34}
-  .hero[data-pointer]>.hero-pointer{opacity:1}
+  .page-pointer{display:block;position:fixed;inset:0;z-index:6;opacity:0;overflow:hidden;transition:opacity .22s ease}
+  .page-pointer::before,.page-pointer::after{content:"";position:absolute;top:0;left:0;transform:translate(var(--pointer-x,0px),var(--pointer-y,0px)) translate(-50%,-50%);border-radius:50%}
+  .page-pointer::before{width:min(37rem,95vw);aspect-ratio:1;background:radial-gradient(circle,#8b60de28 0%,#6e46bb16 36%,transparent 70%)}
+  .page-pointer::after{width:2rem;height:2rem;border:1px solid #d1baff69;box-shadow:0 0 1rem #b277ff34}
+  .page-pointer[data-pointer]{opacity:1}
 }
 
 

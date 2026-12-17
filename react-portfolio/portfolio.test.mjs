@@ -23,3 +23,8 @@ test('the hero and contact actions are usable before hydration', () => {
   assert.match(contact, /href="mailto:[^"]+"/);
   assert.doesNotMatch(contact.replace(/href="[^"]+"/g, ''), /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
 });
+
+test('full-page cursor layer is decorative and initially inactive', () => {
+  assert.match(html, /<div id="page-pointer" class="page-pointer" aria-hidden="true"><\/div>/);
+  assert.doesNotMatch(html, /data-pointer=|class="hero-pointer"/);
+});

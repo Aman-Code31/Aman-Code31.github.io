@@ -106,45 +106,58 @@ function SectionCards() {
   );
 }
 
-function useHeroPointer() {
+function usePagePointer() {
   useEffect(() => {
-    const hero = document.getElementById('top');
-    if (!hero) return;
+    const layer = document.getElementById('page-pointer');
+    if (!layer) return;
     const motion = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
     let frame = 0;
-    let x = 0;
-    let y = 0;
+    let point;
+    let active = false;
     const reset = () => {
-      cancelAnimationFrame(frame);
+      if (frame) cancelAnimationFrame(frame);
       frame = 0;
-      hero.removeAttribute('data-pointer');
+      point = undefined;
+      if (active) layer.removeAttribute('data-pointer');
+      active = false;
     };
     const paint = () => {
       frame = 0;
-      const box = hero.getBoundingClientRect();
-      hero.style.setProperty('--hero-x', (x - box.left) + 'px');
-      hero.style.setProperty('--hero-y', (y - box.top) + 'px');
-      hero.setAttribute('data-pointer', '');
+      if (!point) return;
+      const { x, y, card } = point;
+      const box = card?.getBoundingClientRect();
+      layer.style.setProperty('--pointer-x', x + 'px');
+      layer.style.setProperty('--pointer-y', y + 'px');
+      if (!active) layer.setAttribute('data-pointer', '');
+      active = true;
+      if (box) {
+        card.style.setProperty('--mx', (x - box.left) + 'px');
+        card.style.setProperty('--my', (y - box.top) + 'px');
+      }
     };
     const move = event => {
       if (!motion.matches || event.pointerType !== 'mouse') { reset(); return; }
-      x = event.clientX;
-      y = event.clientY;
+      point = {
+        x: event.clientX,
+        y: event.clientY,
+        card: event.target.closest?.('.project, .skill-grid article, .more article'),
+      };
       if (!frame) frame = requestAnimationFrame(paint);
     };
-    hero.addEventListener('pointermove', move, { passive: true });
-    hero.addEventListener('pointerleave', reset);
-    hero.addEventListener('pointercancel', reset);
+    const leave = event => { if (!event.relatedTarget) reset(); };
+    document.addEventListener('pointermove', move, { passive: true });
+    document.addEventListener('pointerout', leave);
+    document.addEventListener('pointercancel', reset);
+    document.addEventListener('visibilitychange', reset);
     window.addEventListener('blur', reset);
-    window.addEventListener('scroll', reset, { passive: true });
     motion.addEventListener('change', reset);
     return () => {
       reset();
-      hero.removeEventListener('pointermove', move);
-      hero.removeEventListener('pointerleave', reset);
-      hero.removeEventListener('pointercancel', reset);
+      document.removeEventListener('pointermove', move);
+      document.removeEventListener('pointerout', leave);
+      document.removeEventListener('pointercancel', reset);
+      document.removeEventListener('visibilitychange', reset);
       window.removeEventListener('blur', reset);
-      window.removeEventListener('scroll', reset);
       motion.removeEventListener('change', reset);
     };
   }, []);
@@ -189,8 +202,6 @@ function useMotion() {
     const onResize = () => { syncClearance(); queueUpdate(); };
     window.addEventListener('resize', onResize);
     window.addEventListener('hashchange', queueUpdate);
-    const spot = e => { const c = e.target.closest?.('.project, .skill-grid article, .more article'); if (!c) return; const r = c.getBoundingClientRect(); c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px'); };
-    document.addEventListener('pointermove', spot, { passive: true });
     let reveal;
     if (!reduce && 'IntersectionObserver' in window) {
       const items = [...document.querySelectorAll('.section > *, .project, .skill-grid > article, .more > article, .timeline li')];
@@ -201,7 +212,7 @@ function useMotion() {
       }), { threshold: 0.12 });
       items.forEach(el => reveal.observe(el));
     }
-    return () => { window.removeEventListener('scroll', queueUpdate); window.removeEventListener('resize', onResize); window.removeEventListener('hashchange', queueUpdate); cancelAnimationFrame(frame); document.removeEventListener('pointermove', spot); reveal?.disconnect(); };
+    return () => { window.removeEventListener('scroll', queueUpdate); window.removeEventListener('resize', onResize); window.removeEventListener('hashchange', queueUpdate); cancelAnimationFrame(frame); reveal?.disconnect(); };
   }, []);
 }
 
@@ -252,8 +263,9 @@ function TechnicalSkills() {
 
 export function App() {
   useMotion();
-  useHeroPointer();
+  usePagePointer();
   return <>
+    <div id="page-pointer" className="page-pointer" aria-hidden="true" />
     <div id="progress" className="progress" aria-hidden="true" />
     <a className="skip" href="#main">Skip to content</a>
     <header className="top">
@@ -261,7 +273,6 @@ export function App() {
     </header>
     <main id="main" tabIndex="-1" className="wrap">
       <section className="hero" id="top" aria-labelledby="hero-title">
-        <div className="hero-pointer" aria-hidden="true" />
         <div>
           <p className="intro-label">Computer science / AI &amp; full-stack</p>
           <h1 id="hero-title" aria-label="Aman Verma."><Letters text="Aman" /> <span className="last"><Letters text="Verma." from={4} /></span></h1>

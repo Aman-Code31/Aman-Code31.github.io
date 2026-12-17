@@ -289,16 +289,25 @@ export function App() {
       <TechnicalSkills />
       <section id="education" className="section" aria-labelledby="education-title">
         <h2 id="education-title">Education &amp; journey</h2>
-        <div className="more">
+        <div className="more education-layout">
+          <article className="coursework-card">
+            <div>
+              <h3>Coursework</h3>
+              <ul className="tags">
+                <li>Data Structures &amp; Algorithms</li>
+                <li>Object-Oriented Programming</li>
+                <li>Web Development</li>
+                <li>Operating Systems</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Practice</h3>
+              <p>150+ LeetCode problems solved.</p>
+            </div>
+          </article>
           <article>
             <h3>Timeline</h3>
             <ol className="timeline">{content.timeline.map(([year, title, detail]) => <li key={title}><time>{year}</time><strong>{title}</strong><span>{detail}</span></li>)}</ol>
-          </article>
-          <article>
-            <h3>Coursework</h3>
-            <p>Data Structures &amp; Algorithms, Object-Oriented Programming, Web Development, Operating Systems.</p>
-            <h3>Practice</h3>
-            <p>150+ LeetCode problems solved.</p>
           </article>
         </div>
       </section>

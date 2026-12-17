@@ -272,3 +272,9 @@ h1 .glyph{display:inline-block;background:none;color:inherit}
 .coach-example dd,.coach-example p{font-size:.87rem;color:var(--dim)}
 .coach-example:target{outline:2px solid var(--accent);outline-offset:3px}
 .project:has(.coach-example:target){opacity:1;transform:none;transition:none}
+
+/* A compact coursework strip leaves the full row for the timeline. */
+.more.education-layout{grid-template-columns:minmax(0,1fr);gap:1rem}
+.coursework-card{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start;gap:1rem 1.5rem}
+.coursework-card p{margin:0}
+@media(max-width:42rem){.coursework-card{grid-template-columns:minmax(0,1fr)}}

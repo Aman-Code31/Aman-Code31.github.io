@@ -20,11 +20,20 @@ test('the hero and contact actions are usable before hydration', () => {
   assert.notEqual(start, -1);
   const contact = html.slice(start, html.indexOf('</section>', start));
   for (const label of ['Send an email', 'Connect on LinkedIn', 'View GitHub']) assert.ok(contact.includes(label));
-  assert.match(contact, /href="mailto:[^"]+"/);
-  assert.doesNotMatch(contact.replace(/href="[^"]+"/g, ''), /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i);
+  const mail = contact.match(/href="mailto:([^"]+)"/);
+  const address = contact.match(/<p class="contact-address">([^<]+)<\/p>/);
+  assert.ok(mail && address);
+  assert.equal(address[1], mail[1]);
+
 });
 
 test('full-page cursor layer is decorative and initially inactive', () => {
   assert.match(html, /<div id="page-pointer" class="page-pointer" aria-hidden="true"><\/div>/);
   assert.doesNotMatch(html, /data-pointer=|class="hero-pointer"/);
+});
+
+test('coursework and the timeline both appear without JavaScript', () => {
+  assert.match(html, /class="more education-layout"/);
+  assert.match(html, /<li>Operating Systems<\/li>/);
+  assert.match(html, /<ol class="timeline">/);
 });

@@ -278,3 +278,11 @@ h1 .glyph{display:inline-block;background:none;color:inherit}
 .coursework-card{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:start;gap:1rem 1.5rem}
 .coursework-card p{margin:0}
 @media(max-width:42rem){.coursework-card{grid-template-columns:minmax(0,1fr)}}
+
+/* Keep the address separate from the mail action so it can be selected. */
+.contact-card.email{grid-template-rows:auto 1fr auto;row-gap:.45rem}
+.email-action{align-self:end;text-decoration:none;color:inherit;display:flex;align-items:center;justify-content:space-between;gap:.5rem;min-width:0}
+.email-action>span{display:grid;place-items:center;flex:0 0 2.05rem;height:2.05rem;border:1px solid var(--contact-line);border-radius:50%;color:var(--contact-ink)}
+.email-action:hover strong{text-decoration:underline;text-underline-offset:.15em}
+.contact-card:focus-within{border-color:var(--contact-ink)}
+.contact-address{color:var(--contact-ink);font-size:.9rem;line-height:1.5;overflow-wrap:anywhere;user-select:all}

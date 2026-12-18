@@ -256,7 +256,6 @@ function TechnicalSkills() {
           </article>
         ))}
       </div>
-      <div className="collaboration"><h3>How I work</h3><ul className="tags">{content.groups['Soft skills'].map(skill => <li key={skill}>{skill}</li>)}</ul></div>
     </section>
   );
 }

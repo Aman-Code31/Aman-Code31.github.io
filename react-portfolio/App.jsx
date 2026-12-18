@@ -300,7 +300,7 @@ export function App() {
           <h1 id="hero-title" aria-label="Aman Verma."><Letters text="Aman" /> <span className="last"><Letters text="Verma." from={4} /></span></h1>
           <p className="lede"><span className="build"><span className="build-prefix">I build</span>{' '}<Rotor /></span><span className="rest">From the API and model pipeline to the screen people actually use.</span></p>
           <p className="meta">B.Tech Computer Science, K.R. Mangalam University </p>
-          <div className="actions"><a className="secondary" href={content.contact.github}>GitHub <span aria-hidden="true"><Arrow /></span></a><a className="secondary" href={content.contact.linkedin}>LinkedIn <span aria-hidden="true"><Arrow /></span></a></div>
+          <div className="actions"><a className="secondary" href="./aman-verma-resume.pdf" download>Download résumé (PDF)</a><a className="secondary" href={content.contact.github}>GitHub <span aria-hidden="true"><Arrow /></span></a><a className="secondary" href={content.contact.linkedin}>LinkedIn <span aria-hidden="true"><Arrow /></span></a></div>
         </div>
       </section>
       <SectionCards />

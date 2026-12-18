@@ -41,3 +41,13 @@ test('coursework and the timeline both appear without JavaScript', () => {
   assert.match(html, /<li>Operating Systems<\/li>/);
   assert.match(html, /<ol class="timeline">/);
 });
+
+test('project proof and the resume download are available without JavaScript', async () => {
+  for (const host of ['mockstar-7414.vercel.app','ai-driven-stock-market-sentiment-pr.vercel.app']) assert.ok(html.includes(host));
+  assert.match(html, /MockStar system flow/);
+  assert.match(html, /NeuroTrade system flow/);
+  assert.doesNotMatch(html, /How I work/);
+  assert.match(html, /href="\.\/aman-verma-resume\.pdf" download=""/);
+  const pdf = await readFile(new URL('./dist/aman-verma-resume.pdf', import.meta.url));
+  assert.equal(pdf.subarray(0,5).toString(), '%PDF-');
+});

@@ -90,7 +90,6 @@
   "groups": {
     "Languages": [
       "C++",
-      "Java",
       "Python",
       "SQL",
       "JavaScript",
@@ -105,8 +104,7 @@
     "Data & cloud": [
       "Supabase",
       "MongoDB",
-      "Vercel",
-      "Render"
+      "Vercel"
     ],
     "AI & ML": [
       "Gemini API",
@@ -119,8 +117,7 @@
     "Tools": [
       "Git",
       "GitHub",
-      "VS Code",
-      "IntelliJ IDEA"
+      "VS Code"
     ]
   },
   "timeline": [

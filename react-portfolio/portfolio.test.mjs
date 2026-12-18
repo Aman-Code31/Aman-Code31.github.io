@@ -10,7 +10,11 @@ test('navigation and case-study links point to prerendered content', () => {
     assert.ok(html.includes('id="' + id + '"'), id + ' section');
   }
   assert.match(html, /<figure[^>]*id="mockstar-coach-example"/);
-  assert.match(html, /<figure class="signal-example"/);
+  assert.match(html, /<figure class="signal-example" id="neurotrade-signal-example"/);
+  const examples = html.indexOf('id="walkthroughs"');
+  assert.ok(examples > html.indexOf('id="neurotrade"'));
+  assert.ok(html.indexOf('id="mockstar-coach-example"') > examples);
+  assert.ok(html.indexOf('id="neurotrade-signal-example"') > examples);
 });
 
 test('the hero and contact actions are usable before hydration', () => {

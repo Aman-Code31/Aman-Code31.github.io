@@ -284,3 +284,10 @@ h1 .glyph{display:inline-block;background:none;color:inherit}
 .email-action:hover strong{text-decoration:underline;text-underline-offset:.15em}
 .contact-card:focus-within{border-color:var(--contact-ink)}
 .contact-address{color:var(--contact-ink);font-size:.9rem;line-height:1.5;overflow-wrap:anywhere;user-select:all}
+
+/* Keep fictional samples separate from project evidence. */
+.walkthroughs{margin-top:1rem;padding:.8rem 1rem;border:1px solid var(--line);border-radius:.8rem;background:var(--panel)}
+.walkthroughs summary{cursor:pointer;font-weight:650}.walkthroughs summary span{font-weight:400;color:var(--dim);font-size:.85rem;margin-inline-start:.45rem}
+.example-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,23rem),1fr));gap:1rem;margin-top:.9rem}
+.example-grid figure{min-width:0;margin:0;scroll-margin-top:8rem}.signal-example .signal-pair{display:grid;gap:.5rem}.signal-pair dt{font-weight:700}.signal-pair dd{margin:0}
+.section:has(.example-grid :target){opacity:1;transform:none}

@@ -7,7 +7,7 @@ function Arrow({ down = false }) {
 
 function SignalExample({ example }) {
   return (
-    <figure className="signal-example">
+    <figure className="signal-example" id="neurotrade-signal-example">
       <figcaption>{example.label}</figcaption>
       <dl className="signal-pair">
         <div><dt>Price forecast · {example.forecast}</dt><dd>{example.forecastDetail}</dd></div>
@@ -48,11 +48,9 @@ function ProjectCard({ project }) {
       <div className="p-side">
         <h4 className="kicker">Highlights</h4>
         <ul className="highlights">{project.highlights.map(h => <li key={h}>{h}</li>)}</ul>
-        {project.id === 'mockstar' && <CoachExample />}
         <details className="implementation">
           <summary>Implementation notes<span className="sr-only"> for {project.name}</span></summary>
           <dl>{project.implementation.map(([choice, reason]) => <div key={choice}><dt>{choice}</dt><dd>{reason}</dd></div>)}</dl>
-          {project.example && <SignalExample example={project.example} />}
         </details>
       </div>
     </article>
@@ -284,6 +282,13 @@ export function App() {
       <section id="projects" className="section" aria-labelledby="projects-title">
         <h2 id="projects-title">Selected work</h2>
         {content.projects.map(project => <ProjectCard project={project} key={project.id} />)}
+        <details className="walkthroughs" id="walkthroughs">
+          <summary>Illustrative walkthroughs <span>Fictional data · no sign-in</span></summary>
+          <div className="example-grid">
+            <CoachExample />
+            <SignalExample example={content.projects.find(project => project.id === 'neurotrade').example} />
+          </div>
+        </details>
       </section>
       <TechnicalSkills />
       <section id="education" className="section" aria-labelledby="education-title">

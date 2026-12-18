@@ -32,6 +32,26 @@ function CoachExample() {
   );
 }
 
+const systems = {
+  mockstar: [
+    ['Capture', 'Next.js · résumé and recorded answers'],
+    ['Review', 'FastAPI · Gemini grading + MediaPipe / OpenCV'],
+    ['Debrief', 'Coach retrieves feedback from Supabase Postgres / pgvector']
+  ],
+  neurotrade: [
+    ['Request', 'React · choose a market ticker'],
+    ['Analyse', 'FastAPI · LSTM on prices, FinBERT on headlines'],
+    ['Present', 'Gemini writes insights; MongoDB stores saved results']
+  ]
+};
+
+function Architecture({ project }) {
+  return <figure className={'architecture ' + project.id}>
+    <figcaption>{project.name + ' system flow'} <span>Based on the project source</span></figcaption>
+    <ol>{systems[project.id].map(([label, detail]) => <li key={label}><strong>{label}</strong><span>{detail}</span></li>)}</ol>
+  </figure>;
+}
+
 function ProjectCard({ project }) {
   return (
     <article className="project" id={project.id} aria-labelledby={project.id + '-title'}>
@@ -57,6 +77,7 @@ function ProjectCard({ project }) {
           <dl>{project.implementation.map(([choice, reason]) => <div key={choice}><dt>{choice}</dt><dd>{reason}</dd></div>)}</dl>
         </details>
       </div>
+      <Architecture project={project} />
     </article>
   );
 }

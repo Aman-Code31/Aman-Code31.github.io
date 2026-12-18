@@ -21,7 +21,6 @@
       "url": "https://github.com/Aman-Code31/MOCKSTAR",
       "dates": "Team build · August 2026 · ongoing",
       "highlights": [
-        "Uses résumé text to generate tailored questions. Gemini reviews recorded answers; MediaPipe and OpenCV provide separate eye-contact and posture signals.",
         "Retrieves relevant past interview feedback from Supabase so follow-up questions can refer to earlier sessions.",
         "Runs vision and answer grading in parallel after recording, and samples video frames rather than processing every frame.",
         "Tries a fallback Gemini model if the first is unavailable."
@@ -64,7 +63,6 @@
       "url": "https://github.com/Aman-Code31/NeuroTrade-AI",
       "dates": "Jan 2026 – Apr 2026",
       "highlights": [
-        "Full-stack stock prediction platform: React front end connected to a FastAPI back end.",
         "Forecasting pipeline that pairs LSTM time-series prediction with FinBERT market sentiment, and uses an LLM to write plain-language market insights.",
         "MongoDB stores saved predictions for the signed-in user’s history. The public landing page is separate from the sign-in-gated dashboard."
       ],

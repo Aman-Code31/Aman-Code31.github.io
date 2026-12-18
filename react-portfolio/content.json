@@ -39,7 +39,8 @@
           "Keep feedback useful after the session",
           "Post-recording scoring and the feedback chatbot are separate. The chatbot looks up relevant notes from previous sessions before answering, so a candidate can ask for a practice drill tied to feedback they already received."
         ]
-      ]
+      ],
+      "live": "https://mockstar-7414.vercel.app/"
     },
     {
       "id": "neurotrade",
@@ -84,7 +85,8 @@
         "sentiment": "Negative",
         "sentimentDetail": "A fictional headline about a delayed product launch gives the news model a negative reading.",
         "takeaway": "A higher forecast and negative news can both be true. The dashboard can show that disagreement without turning it into a buy or sell recommendation."
-      }
+      },
+      "live": "https://ai-driven-stock-market-sentiment-pr.vercel.app/"
     }
   ],
   "groups": {

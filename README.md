@@ -9,6 +9,7 @@
 Our team built an app that turns résumé details into practice questions and reviews recorded answers after the session.
 
 - [Portfolio case study](https://aman-code31.github.io/#mockstar)
+- [Open MockStar](https://mockstar-7414.vercel.app/) (sign-in required to practise)
 - [Fictional Coach walkthrough](https://aman-code31.github.io/#mockstar-coach-example)
 - [My merged PR: feedback chatbot](https://github.com/aryanassit/MOCKSTAR/pull/4)
 
@@ -17,6 +18,7 @@ Our team built an app that turns résumé details into practice questions and re
 An educational dashboard that shows LSTM price forecasts separately from FinBERT headline sentiment.
 
 - [Portfolio case study](https://aman-code31.github.io/#neurotrade)
+- [Open NeuroTrade](https://ai-driven-stock-market-sentiment-pr.vercel.app/) (sign-in required)
 - [Fictional forecast and sentiment walkthrough](https://aman-code31.github.io/#neurotrade-signal-example)
 - [Source code](https://github.com/Aman-Code31/NeuroTrade-AI)
 

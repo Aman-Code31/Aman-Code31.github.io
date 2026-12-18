@@ -43,7 +43,11 @@ function ProjectCard({ project }) {
         <p>{project.role}{project.id === 'mockstar' && <> <a href="https://github.com/aryanassit/MOCKSTAR#-team">Team credits</a>.</>}</p>
         {project.id === 'mockstar' && <p><a href="https://github.com/aryanassit/MOCKSTAR/pull/4">Merged PR #4: feedback chatbot <span aria-hidden="true"><Arrow /></span></a></p>}
         <ul className="tags" aria-label="Technologies">{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
-        <a className="project-link" href={project.url}>View {project.name} on GitHub <span aria-hidden="true"><Arrow /></span></a>
+        <div className="project-actions">
+          <a className="project-link" href={project.live}>Open {project.name} <span aria-hidden="true"><Arrow /></span></a>
+          <a className="project-link" href={project.url}>View source <span aria-hidden="true"><Arrow /></span></a>
+          <span className="app-access">Sign-in required to use the app</span>
+        </div>
       </div>
       <div className="p-side">
         <h4 className="kicker">Highlights</h4>

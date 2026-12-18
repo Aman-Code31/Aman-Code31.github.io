@@ -12,7 +12,8 @@
         "TypeScript",
         "FastAPI",
         "Python",
-        "Supabase",
+        "Supabase Auth",
+        "Postgres / pgvector",
         "Gemini API",
         "OpenCV",
         "MediaPipe"
@@ -26,6 +27,10 @@
         "Tries a fallback Gemini model if the first is unavailable."
       ],
       "implementation": [
+        [
+          "Separate identity from data",
+          "The checked source uses Supabase Auth for sign-in, and Supabase Postgres with pgvector for feedback retrieval. Supabase Storage handles uploaded interview files."
+        ],
         [
           "Ground the interview in the résumé",
           "FastAPI extracts résumé text before question generation. That gives the model specific projects and tools to ask about instead of relying on a generic interview script."
@@ -52,6 +57,7 @@
         "MongoDB",
         "LSTM",
         "FinBERT",
+        "Gemini API",
         "Vercel"
       ],
       "url": "https://github.com/Aman-Code31/NeuroTrade-AI",

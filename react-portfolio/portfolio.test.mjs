@@ -51,3 +51,13 @@ test('project proof and the resume download are available without JavaScript', a
   const pdf = await readFile(new URL('./dist/aman-verma-resume.pdf', import.meta.url));
   assert.equal(pdf.subarray(0,5).toString(), '%PDF-');
 });
+
+test('each project has a distinct source link and a sign-in description on its app link', () => {
+  for (const [id, name] of [['mockstar', 'MockStar'], ['neurotrade', 'NeuroTrade']]) {
+    assert.ok(html.includes('aria-describedby="' + id + '-access"'));
+    assert.ok(html.includes('id="' + id + '-access">Sign-in required'));
+    assert.ok(html.includes('aria-label="View ' + name + ' source code"'));
+  }
+  assert.doesNotMatch(html, /<li>(Java|Render|IntelliJ IDEA)<\/li>/);
+  assert.match(html, /<li>JavaScript<\/li>/);
+});

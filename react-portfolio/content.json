@@ -5,7 +5,7 @@
       "name": "MockStar",
       "type": "AI interview practice",
       "intro": "A team-built platform that creates résumé-grounded interview questions and reviews recorded answers after the session.",
-      "role": "My contributions: authentication, database schema, résumé PDF extraction, the FastAPI backend, and computer vision integration.",
+      "role": "I built the Coach’s FastAPI endpoint, which retrieves relevant interview feedback from Supabase before Gemini answers. I also worked on sign-in, the database schema, résumé parsing, and computer vision integration.",
       "tags": [
         "Next.js",
         "React",
@@ -21,7 +21,6 @@
       "url": "https://github.com/Aman-Code31/MOCKSTAR",
       "dates": "Team build · August 2026 · ongoing",
       "highlights": [
-        "Retrieves relevant past interview feedback from Supabase so follow-up questions can refer to earlier sessions.",
         "Runs vision and answer grading in parallel after recording, and samples video frames rather than processing every frame.",
         "Tries a fallback Gemini model if the first is unavailable."
       ],

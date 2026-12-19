@@ -1,30 +1,41 @@
 # Aman Verma | Developer portfolio
 
-[Visit the live portfolio](https://aman-code31.github.io/). I build full-stack AI projects, from interview practice to market research.
+[![Aman Verma’s portfolio preview featuring MockStar and NeuroTrade](./portfolio-preview.jpg)](https://aman-code31.github.io/)
+
+## About
+
+I’m a B.Tech Computer Science student in Delhi building full-stack apps with AI features.
+I’m looking for internships in full-stack development or applied AI.
+
+[Live portfolio](https://aman-code31.github.io/) · [Email](mailto:amani1231.aasram@gmail.com) · [LinkedIn](https://www.linkedin.com/in/aman-verma109/)
 
 ## Featured work
 
 ### MockStar · AI interview practice
 
-Our team built an app that turns résumé details into practice questions and reviews recorded answers after the session.
+I built the FastAPI Coach endpoint that retrieves past interview feedback before Gemini answers. I also contributed to sign-in, the database schema, résumé parsing, and computer vision integration.
 
-- [Portfolio case study](https://aman-code31.github.io/#mockstar)
-- [Open MockStar](https://mockstar-7414.vercel.app/) (sign-in required to practise)
-- [Fictional Coach walkthrough](https://aman-code31.github.io/#mockstar-coach-example)
-- [My merged PR: feedback chatbot](https://github.com/aryanassit/MOCKSTAR/pull/4)
+**Stack:** Next.js, FastAPI, Supabase Auth, Postgres/pgvector, Gemini API, MediaPipe, OpenCV.
 
-### NeuroTrade · Market research dashboard
+[Case study](https://aman-code31.github.io/#mockstar) · [App (sign-in required)](https://mockstar-7414.vercel.app/) · [Merged feedback chatbot PR](https://github.com/aryanassit/MOCKSTAR/pull/4) · [Illustrative Coach walkthrough](https://aman-code31.github.io/#mockstar-coach-example)
 
-An educational dashboard that shows LSTM price forecasts separately from FinBERT headline sentiment.
+### NeuroTrade AI · Market research dashboard
 
-- [Portfolio case study](https://aman-code31.github.io/#neurotrade)
-- [Open NeuroTrade](https://ai-driven-stock-market-sentiment-pr.vercel.app/) (sign-in required)
-- [Fictional forecast and sentiment walkthrough](https://aman-code31.github.io/#neurotrade-signal-example)
-- [Source code](https://github.com/Aman-Code31/NeuroTrade-AI)
+I combined LSTM price forecasts and FinBERT headline sentiment in a React dashboard backed by FastAPI, with MongoDB for saved predictions and Gemini for written insights.
 
-## Develop locally
+**Stack:** React, FastAPI, MongoDB, LSTM, FinBERT, Gemini API.
 
-Use Node.js 22.12 or later. The React source is in [`react-portfolio/`](react-portfolio/).
+[Case study](https://aman-code31.github.io/#neurotrade) · [App (sign-in required)](https://ai-driven-stock-market-sentiment-pr.vercel.app/) · [Source](https://github.com/Aman-Code31/NeuroTrade-AI) · [Illustrative forecast walkthrough](https://aman-code31.github.io/#neurotrade-signal-example)
+
+## How this site is built
+
+- **React + Vite:** The production build prerenders the page to HTML for GitHub Pages. Visitors can read the content and use key links with JavaScript disabled.
+- **Reduced motion:** The site respects `prefers-reduced-motion`, including disabling the animated cursor effect.
+- **Automated checks:** `npm test` rebuilds the site and checks the generated HTML for key links and contact actions.
+
+## Run locally
+
+Use Node.js 22.12 or newer. The source is in [`react-portfolio/`](./react-portfolio/).
 
 ```sh
 cd react-portfolio
@@ -32,20 +43,8 @@ npm ci
 npm run dev
 ```
 
-## Build and preview
+Run `npm test` to build and test, or `npm run build` followed by `npm run preview` to inspect the production build.
 
-From `react-portfolio/` after installing dependencies:
+## Design credits
 
-```sh
-npm run build
-npm run preview
-```
-
-The production build prerenders HTML into `react-portfolio/dist/`. Run `npm test` from `react-portfolio/` to rebuild and check that the main links, hero, and contact actions are available before React starts.
-
-## Design references
-
-- [Juncie](https://juncie.com/): A compact menu alongside large cards that tell visitors where each link goes.
-- [Cian Goon](https://www.ciangoon.dev/): Clearly grouped technologies with related project work.
-- [Varun Chauhan](https://varun.page/): Oversized opening type and confident color.
-- [Developer Portfolios](https://github.com/emmabostian/developer-portfolios) and [Brittany Chiang](https://brittanychiang.com/#projects): Readable project summaries and technology tags.
+[Juncie](https://juncie.com/) inspired the large shortcut cards. The [Developer Portfolios collection](https://github.com/emmabostian/developer-portfolios) was a source of design references.

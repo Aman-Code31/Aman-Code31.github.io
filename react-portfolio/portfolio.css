@@ -305,3 +305,16 @@ h1 .glyph{display:inline-block;background:none;color:inherit}
 .section-card:hover{color:#fff;box-shadow:inset 0 2px var(--tone),0 .85rem 1.4rem -.95rem var(--tone)}
 .section-card::before{border-color:#ffffff22;box-shadow:0 0 0 1.1rem #ffffff09,0 0 0 2.2rem #ffffff06}
 .section-card strong,.section-card span{color:inherit}
+
+/* Reduce stacked whitespace on phones without shrinking text or touch targets. */
+@media(max-width:36rem){
+  #projects{gap:1rem}
+  #projects .project,#projects .project+.project{padding:1rem;row-gap:.9rem}
+  .p-main,.p-side{gap:.65rem}
+  .p-side{padding-top:.85rem}
+  .skill-grid .skill-card{padding:.9rem;gap:.6rem}
+  .contact-card{min-height:6rem}
+  .contact-card.email{min-height:7.25rem}
+  .timeline{gap:1rem}
+  .route-cue{margin-top:.2rem}
+}

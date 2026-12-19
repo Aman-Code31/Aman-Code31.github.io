@@ -45,6 +45,4 @@ npm run dev
 
 Run `npm test` to build and test, or `npm run build` followed by `npm run preview` to inspect the production build.
 
-## Design credits
-
-[Juncie](https://juncie.com/) inspired the large shortcut cards. The [Developer Portfolios collection](https://github.com/emmabostian/developer-portfolios) was a source of design references.
+### Thanks 😎
